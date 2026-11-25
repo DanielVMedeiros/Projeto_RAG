@@ -367,21 +367,44 @@ def exportar(pasta: Path, specs: list[Spec]) -> list[Path]:
     return saida
 
 
+FERRAMENTAS_DE_SHELL = frozenset({"Bash", "PowerShell"})
+
+AVISO_PAINEL = (
+    "Os marcadores das specs mudaram. Reenvie o painel de status no claude.ai: "
+    "`python scripts/status_specs.py --exportar <pasta>`, suba specs.json e tarefas.json "
+    "como assets e aponte datasets/specs e datasets/tarefas para os novos /_blob "
+    "(memória painel-status-specs)."
+)
+
+
+def _mexeu_em_specs(evento: dict[str, object]) -> bool:
+    """Edição de arquivo em `docs/specs/`, ou comando de shell (que pode ter mexido lá)."""
+    if evento.get("tool_name") in FERRAMENTAS_DE_SHELL:
+        return True
+    entrada = evento.get("tool_input")
+    if not isinstance(entrada, dict):
+        return False
+    caminho = entrada.get("file_path") or entrada.get("notebook_path") or ""
+    if not caminho:
+        return False
+    try:
+        relativo = Path(caminho).resolve().relative_to(RAIZ)
+    except ValueError:
+        return False
+    return relativo.parts[:2] == ("docs", "specs")
+
+
 def _modo_hook() -> int:
-    """Hook PostToolUse: regenera só quando a ferramenta mexeu em `docs/specs/`."""
+    """Hook PostToolUse: regenera quando a ferramenta pode ter mexido em `docs/specs/`.
+
+    Regenerar é barato e `gravar` só escreve o que mudou, então um comando de shell
+    que não tocou nas specs não altera nada nem gera aviso.
+    """
     try:
         evento = json.load(sys.stdin)
     except (json.JSONDecodeError, ValueError):
         return 0
-    entrada = evento.get("tool_input") or {}
-    caminho = entrada.get("file_path") or entrada.get("notebook_path") or ""
-    if not caminho:
-        return 0
-    try:
-        relativo = Path(caminho).resolve().relative_to(RAIZ)
-    except ValueError:
-        return 0
-    if relativo.parts[:2] != ("docs", "specs"):
+    if not isinstance(evento, dict) or not _mexeu_em_specs(evento):
         return 0
     try:
         alterados = gravar(planejar(ler_specs()))
@@ -391,7 +414,19 @@ def _modo_hook() -> int:
         return 0
     if alterados:
         nomes = ", ".join(str(p.relative_to(RAIZ)).replace("\\", "/") for p in alterados)
-        print(json.dumps({"systemMessage": f"Status das specs atualizado: {nomes}"}))
+        print(
+            json.dumps(
+                {
+                    "systemMessage": f"Status das specs atualizado: {nomes}",
+                    # Contexto para o modelo: o painel remoto não se atualiza sozinho.
+                    "hookSpecificOutput": {
+                        "hookEventName": "PostToolUse",
+                        "additionalContext": AVISO_PAINEL,
+                    },
+                },
+                ensure_ascii=False,
+            )
+        )
     return 0
 
 

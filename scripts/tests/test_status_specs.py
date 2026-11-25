@@ -102,3 +102,42 @@ def test_hook_ignora_arquivo_fora_de_specs(
 def test_hook_tolera_stdin_invalido(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(sys, "stdin", io.StringIO("não é json"))
     assert ss.main(["--hook"]) == 0
+
+
+def test_hook_roda_apos_comando_de_shell(monkeypatch: pytest.MonkeyPatch) -> None:
+    evento = {"tool_name": "Bash", "tool_input": {"command": "sed -i ... docs/specs/05.md"}}
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(evento)))
+    chamado = False
+
+    def _gravar(*_: object) -> list[Path]:
+        nonlocal chamado
+        chamado = True
+        return []
+
+    monkeypatch.setattr(ss, "gravar", _gravar)
+    assert ss.main(["--hook"]) == 0
+    assert chamado
+
+
+def test_hook_avisa_o_modelo_para_reenviar_o_painel(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    evento = {"tool_name": "PowerShell", "tool_input": {"command": "x"}}
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(evento)))
+    monkeypatch.setattr(ss, "gravar", lambda *_: [ss.STATUS_MD])
+    assert ss.main(["--hook"]) == 0
+    saida = json.loads(capsys.readouterr().out)
+    assert "docs/status.md" in saida["systemMessage"]
+    contexto = saida["hookSpecificOutput"]
+    assert contexto["hookEventName"] == "PostToolUse"
+    assert "painel" in contexto["additionalContext"]
+
+
+def test_hook_silencioso_quando_nada_mudou(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    evento = {"tool_name": "Bash", "tool_input": {"command": "ls"}}
+    monkeypatch.setattr(sys, "stdin", io.StringIO(json.dumps(evento)))
+    monkeypatch.setattr(ss, "gravar", lambda *_: [])
+    assert ss.main(["--hook"]) == 0
+    assert capsys.readouterr().out == ""
