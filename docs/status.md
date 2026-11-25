@@ -4,18 +4,18 @@ Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não
 
 Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
 
-**Geral:** `██░░░░░░░░░░░░░░░░░░` 12/119 tarefas feitas, 0 aprovadas.
+**Geral:** `███░░░░░░░░░░░░░░░░░` 18/119 tarefas feitas, 18 aprovadas.
 
 ## Specs, na ordem de construção
 
 | Spec | Parte | Status | Progresso | Detalhe |
 |------|-------|--------|-----------|---------|
-| [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | 👀 aguardando aprovação | `██████████` | 10/10 feitas, 10 aguardando aprovação |
-| [05](specs/05-ingestao.md) | Ingestão e extração de texto | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
+| [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | ✅ pronta | `██████████` | 10/10 feitas |
+| [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `█████░░░░░` | 6/12 feitas, 4 parciais |
 | [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | ⬜ não iniciada | `░░░░░░░░░░` | 0/9 feitas |
 | [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
-| [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 1 aguardando aprovação, 2 parciais |
-| [01](specs/01-front.md) | Front | 🟨 parcial | `░░░░░░░░░░` | 1/22 feitas, 1 aguardando aprovação, 2 parciais |
+| [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 2 parciais |
+| [01](specs/01-front.md) | Front | 🟨 parcial | `░░░░░░░░░░` | 1/22 feitas, 2 parciais |
 | [07](specs/07-avaliacao.md) | Avaliação | ⬜ não iniciada | `░░░░░░░░░░` | 0/11 feitas |
 | [06](specs/06-extracao-estruturada.md) | Extração estruturada | 🟨 parcial | `░░░░░░░░░░` | 0/10 feitas, 1 parcial |
 | [08](specs/08-alertas.md) | Alertas | ⬜ não iniciada | `░░░░░░░░░░` | 0/10 feitas |
@@ -23,30 +23,19 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 
 ## Marcos
 
-- **M1. Fatia vertical:** 00 👀 05 ⬜ 04 ⬜ 03 ⬜ 02 🟨 01 🟨
+- **M1. Fatia vertical:** 00 ✅ 05 🟨 04 ⬜ 03 ⬜ 02 🟨 01 🟨
 - **M2. Linha de base:** 07 ⬜
 - **M3. Qualidade:** 04 ⬜ 06 🟨 03 ⬜ 07 ⬜
 - **M4. Produto:** 08 ⬜ 09 🟨
 
 ## Em aberto agora
 
-### 👀 Aguardando aprovação (12)
+### 🟨 Parcial (10)
 
-- **00** Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
-- **00** Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
-- **00** Escrever `core.contrato` e os exemplos em `contract/exemplos/`
-- **00** Escrever `core.warehouse` (criação, migrações, helpers de conexão)
-- **00** Criar o Makefile com os alvos do `CLAUDE.md`
-- **00** Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
-- **00** Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
-- **00** Escrever `.env.example`
-- **00** Criar `ci.yml` mínimo (lint e test)
-- **00** Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
-- **02** Exportar OpenAPI determinístico (spec 00, R00.4)
-- **01** Mocks MSW alimentados por `contract/exemplos/` (spec 00)
-
-### 🟨 Parcial (6)
-
+- **05** Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação (Protocol pronto; falta o cliente, que depende de confirmar o esquema da API como pede o R05.2)
+- **05** `config/municipios.yml` e carregador (carregador e exemplos prontos; falta a lista real de municípios, decisão em aberto)
+- **05** Download com hash e idempotência (sha256 e regras de idempotência prontos e testados; o download em si é do cliente `QueridoDiario`)
+- **05** Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - **02** App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
 - **02** Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
 - **01** Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
@@ -57,35 +46,35 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 ## Tarefas por spec
 
 <details>
-<summary>👀 <b>00. Repositório, contrato e dados compartilhados</b>: 10/10 feitas, 10 aguardando aprovação</summary>
+<summary>✅ <b>00. Repositório, contrato e dados compartilhados</b>: 10/10 feitas</summary>
 
-- 👀 Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
-- 👀 Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
-- 👀 Escrever `core.contrato` e os exemplos em `contract/exemplos/`
-- 👀 Escrever `core.warehouse` (criação, migrações, helpers de conexão)
-- 👀 Criar o Makefile com os alvos do `CLAUDE.md`
-- 👀 Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
-- 👀 Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
-- 👀 Escrever `.env.example`
-- 👀 Criar `ci.yml` mínimo (lint e test)
-- 👀 Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
+- ✅ Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
+- ✅ Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
+- ✅ Escrever `core.contrato` e os exemplos em `contract/exemplos/`
+- ✅ Escrever `core.warehouse` (criação, migrações, helpers de conexão)
+- ✅ Criar o Makefile com os alvos do `CLAUDE.md`
+- ✅ Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
+- ✅ Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
+- ✅ Escrever `.env.example`
+- ✅ Criar `ci.yml` mínimo (lint e test)
+- ✅ Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
 
 </details>
 
 <details>
-<summary>⬜ <b>05. Ingestão e extração de texto</b>: 0/12 feitas</summary>
+<summary>🟨 <b>05. Ingestão e extração de texto</b>: 6/12 feitas, 4 parciais</summary>
 
-- ⬜ Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação
-- ⬜ `config/municipios.yml` e carregador
-- ⬜ Download com hash e idempotência
-- ⬜ Extração nativa com ordenação por colunas
-- ⬜ Detecção de escaneado e OCR
-- ⬜ Vocabulário e métrica de qualidade
-- ⬜ Mascaramento de CPF e testes
-- ⬜ Gravação em `edicoes` e `paginas`
-- ⬜ CLI `pipeline ingest` com logs JSON
+- 🟨 Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação (Protocol pronto; falta o cliente, que depende de confirmar o esquema da API como pede o R05.2)
+- 🟨 `config/municipios.yml` e carregador (carregador e exemplos prontos; falta a lista real de municípios, decisão em aberto)
+- 🟨 Download com hash e idempotência (sha256 e regras de idempotência prontos e testados; o download em si é do cliente `QueridoDiario`)
+- ✅ Extração nativa com ordenação por colunas
+- 🟨 Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
+- ✅ Vocabulário e métrica de qualidade
+- ✅ Mascaramento de CPF e testes
+- ✅ Gravação em `edicoes` e `paginas`
+- ✅ CLI `pipeline ingest` com logs JSON
 - ⬜ Comparação com o `txt` da fonte e ADR 0008
-- ⬜ ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
+- ✅ ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
 - ⬜ (Opcional) adaptador do Diário da República
 
 </details>
@@ -124,7 +113,7 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>🟨 <b>02. API</b>: 1/11 feitas, 1 aguardando aprovação, 2 parciais</summary>
+<summary>🟨 <b>02. API</b>: 1/11 feitas, 2 parciais</summary>
 
 - 🟨 App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
 - 🟨 Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
@@ -134,17 +123,17 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 - ⬜ CORS, rate limit e cabeçalhos de cache
 - ⬜ Logs JSON com latência por estágio e IP em hash
 - ⬜ Cache LRU de embeddings de consulta
-- 👀 Exportar OpenAPI determinístico (spec 00, R00.4)
+- ✅ Exportar OpenAPI determinístico (spec 00, R00.4)
 - ⬜ Script de benchmark e registro de p95 e RSS
 - ⬜ Testes de contrato e de borda
 
 </details>
 
 <details>
-<summary>🟨 <b>01. Front</b>: 1/22 feitas, 1 aguardando aprovação, 2 parciais</summary>
+<summary>🟨 <b>01. Front</b>: 1/22 feitas, 2 parciais</summary>
 
 - 🟨 Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
-- 👀 Mocks MSW alimentados por `contract/exemplos/` (spec 00)
+- ✅ Mocks MSW alimentados por `contract/exemplos/` (spec 00)
 - ⬜ Estado da busca na URL (hook `useBuscaUrl`) com testes
 - ⬜ Barra de busca, filtros e debounce com cancelamento
 - ⬜ Componente de resultado com snippet, chips e campos extraídos

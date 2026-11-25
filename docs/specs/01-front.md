@@ -1,6 +1,6 @@
 # 01. Front
 
-Status: 🟨 parcial (1/22 feitas, 1 aguardando aprovação, 2 parciais)
+Status: 🟨 parcial (1/22 feitas, 2 parciais)
 Depende de: 00 (contrato e mocks), 02 (API real)
 Bloqueia: 09 (deploy do front)
 
@@ -113,7 +113,7 @@ Vitest para formatadores e leitura e escrita do estado da URL. Testing Library p
 ## Tarefas
 
 - [~] Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
-- [?] Mocks MSW alimentados por `contract/exemplos/` (spec 00)
+- [x] Mocks MSW alimentados por `contract/exemplos/` (spec 00)
 - [ ] Estado da busca na URL (hook `useBuscaUrl`) com testes
 - [ ] Barra de busca, filtros e debounce com cancelamento
 - [ ] Componente de resultado com snippet, chips e campos extraídos

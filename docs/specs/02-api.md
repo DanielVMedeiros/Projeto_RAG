@@ -1,6 +1,6 @@
 # 02. API
 
-Status: 🟨 parcial (1/11 feitas, 1 aguardando aprovação, 2 parciais)
+Status: 🟨 parcial (1/11 feitas, 2 parciais)
 Depende de: 00, 03
 Bloqueia: 01 (integração real), 09
 
@@ -74,6 +74,6 @@ Contrato com `httpx` e TestClient sobre o índice mini. Testes de borda da valid
 - [ ] CORS, rate limit e cabeçalhos de cache
 - [ ] Logs JSON com latência por estágio e IP em hash
 - [ ] Cache LRU de embeddings de consulta
-- [?] Exportar OpenAPI determinístico (spec 00, R00.4)
+- [x] Exportar OpenAPI determinístico (spec 00, R00.4)
 - [ ] Script de benchmark e registro de p95 e RSS
 - [ ] Testes de contrato e de borda

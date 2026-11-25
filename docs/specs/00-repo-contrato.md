@@ -1,6 +1,6 @@
 # 00. Repositório, contrato e dados compartilhados
 
-Status: 👀 aguardando aprovação (10/10 feitas, 10 aguardando aprovação)
+Status: ✅ pronta (10/10 feitas)
 Depende de: nada
 Bloqueia: todas as outras
 
@@ -254,13 +254,13 @@ CREATE TABLE alertas_envios (
 
 ## Tarefas
 
-- [?] Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
-- [?] Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
-- [?] Escrever `core.contrato` e os exemplos em `contract/exemplos/`
-- [?] Escrever `core.warehouse` (criação, migrações, helpers de conexão)
-- [?] Criar o Makefile com os alvos do `CLAUDE.md`
-- [?] Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
-- [?] Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
-- [?] Escrever `.env.example`
-- [?] Criar `ci.yml` mínimo (lint e test)
-- [?] Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
+- [x] Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
+- [x] Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
+- [x] Escrever `core.contrato` e os exemplos em `contract/exemplos/`
+- [x] Escrever `core.warehouse` (criação, migrações, helpers de conexão)
+- [x] Criar o Makefile com os alvos do `CLAUDE.md`
+- [x] Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
+- [x] Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
+- [x] Escrever `.env.example`
+- [x] Criar `ci.yml` mínimo (lint e test)
+- [x] Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)

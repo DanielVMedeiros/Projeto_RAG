@@ -1,6 +1,6 @@
 # 05. Ingestão e extração de texto
 
-Status: ⬜ não iniciada (0/12 feitas)
+Status: 🟨 parcial (6/12 feitas, 4 parciais)
 Depende de: 00
 Bloqueia: 04, 06
 
@@ -27,6 +27,9 @@ FonteDiarios.listar -> baixar PDF -> sha256 -> extrair texto por página
 - **Texto próprio em vez de só o `txt` da fonte.** O Querido Diário oferece texto extraído, mas sem página. Extrair você mesmo dá a página e a ordem de colunas. O texto da fonte serve de linha de base para comparar.
 - **Mascarar antes de gravar.** Nada com CPF chega ao warehouse, logo nada chega ao índice, aos logs nem ao release público.
 - **Estágios com versão.** Cada estágio grava a própria versão (`versao_ingestao`). Mudar uma regra de extração de texto reprocessa só o necessário.
+- **Pular sem baixar.** Descobrir o sha256 exige baixar o PDF, o que impediria a segunda execução de terminar em segundos. Por isso a edição é pulada sem download quando já está no warehouse com a mesma `url_pdf` e a mesma `versao_ingestao`. Com `--reprocessar`, ou se a URL mudou, o PDF é baixado e o sha256 decide (R05.4).
+- **Atos invalidados, não apagados.** Quando o PDF muda, os atos da edição recebem `versao_segmentacao = 'invalidada'` e a spec 04 os resegmenta. Isso não exige coluna nova no warehouse e preserva o histórico até a resegmentação.
+- **Qualidade no fim da execução.** O vocabulário do R05.7 é montado depois que as edições da execução foram gravadas, a partir das edições nativas do warehouse (até 500, as mais recentes). Uma palavra só entra se aparecer em ao menos 2 edições. A nota é `fração no vocabulário × (1 − 2 × fração de símbolos estranhos)`, limitada a [0, 1]. Edição abaixo do limiar não ganha coluna própria: o limiar é aplicado na construção do índice (spec 03), e a contagem sai no log `ingestao_concluida`.
 
 ## Requisitos
 
@@ -63,15 +66,15 @@ Unitários: mascaramento, agrupamento de colunas, cálculo de qualidade. Fixture
 
 ## Tarefas
 
-- [ ] Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação
-- [ ] `config/municipios.yml` e carregador
-- [ ] Download com hash e idempotência
-- [ ] Extração nativa com ordenação por colunas
-- [ ] Detecção de escaneado e OCR
-- [ ] Vocabulário e métrica de qualidade
-- [ ] Mascaramento de CPF e testes
-- [ ] Gravação em `edicoes` e `paginas`
-- [ ] CLI `pipeline ingest` com logs JSON
+- [~] Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação (Protocol pronto; falta o cliente, que depende de confirmar o esquema da API como pede o R05.2)
+- [~] `config/municipios.yml` e carregador (carregador e exemplos prontos; falta a lista real de municípios, decisão em aberto)
+- [~] Download com hash e idempotência (sha256 e regras de idempotência prontos e testados; o download em si é do cliente `QueridoDiario`)
+- [x] Extração nativa com ordenação por colunas
+- [~] Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
+- [x] Vocabulário e métrica de qualidade
+- [x] Mascaramento de CPF e testes
+- [x] Gravação em `edicoes` e `paginas`
+- [x] CLI `pipeline ingest` com logs JSON
 - [ ] Comparação com o `txt` da fonte e ADR 0008
-- [ ] ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
+- [x] ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
 - [ ] (Opcional) adaptador do Diário da República
