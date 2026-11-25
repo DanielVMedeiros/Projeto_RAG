@@ -1,0 +1,26 @@
+# Municípios da ingestão (spec 05, R05.3).
+#
+# Campos: id (código IBGE, 7 dígitos), nome, uf, desde (AAAA-MM-DD).
+# Antes de incluir um município, confira a cobertura dele na API do Querido Diário
+# (há edições no período? o PDF tem texto ou é escaneado?). A lista final, de 5 a 10
+# municípios de portes diferentes, é uma decisão em aberto (docs/specs/README.md) e
+# vira ADR.
+#
+# Exemplos (descomente depois de conferir a cobertura):
+#
+#   - id: "2704302"
+#     nome: Maceió
+#     uf: AL
+#     desde: 2025-01-01
+#
+#   - id: "3550308"
+#     nome: São Paulo
+#     uf: SP
+#     desde: 2025-06-01
+#
+#   - id: "2408102"
+#     nome: Natal
+#     uf: RN
+#     desde: 2025-01-01
+
+municipios: []
