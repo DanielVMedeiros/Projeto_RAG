@@ -1,0 +1,14 @@
+[
+  {
+    "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+    "n_atos": 1842,
+    "data_min": "2025-01-02",
+    "data_max": "2026-04-30"
+  },
+  {
+    "municipio": {"id": "3550308", "nome": "São Paulo", "uf": "SP"},
+    "n_atos": 9310,
+    "data_min": "2025-01-02",
+    "data_max": "2026-04-30"
+  }
+]

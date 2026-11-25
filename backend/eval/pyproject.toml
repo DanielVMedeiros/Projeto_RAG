@@ -1,0 +1,17 @@
+[project]
+name = "diarios-eval"
+version = "0.0.0"
+description = "Golden set, métricas, ablação e relatórios."
+requires-python = ">=3.12,<3.13"
+dependencies = ["diarios-core"]
+
+[tool.uv.sources]
+diarios-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "diarios_eval"
+module-root = ""

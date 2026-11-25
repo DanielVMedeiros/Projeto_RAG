@@ -1,0 +1,93 @@
+{
+  "consulta": "merenda escolar",
+  "modo": "hibrido",
+  "rerank_aplicado": false,
+  "resultados": [
+    {
+      "ato_id": "3f9a1c0b7d2e4a61",
+      "chunk_id": 1,
+      "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 012/2026",
+      "tipo": "licitacao",
+      "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+      "data": "2026-03-10",
+      "pagina_inicio": 4,
+      "url_pdf": "https://exemplo.invalid/diarios/2408102/2026-03-10.pdf#page=4",
+      "snippet": [
+        {"texto": "Objeto: aquisição de gêneros alimentícios para a ", "destaque": false},
+        {"texto": "merenda escolar", "destaque": true},
+        {"texto": " da rede municipal de ensino.", "destaque": false}
+      ],
+      "campos": {
+        "tipo": "licitacao",
+        "moeda": "BRL",
+        "modalidade": "pregao_eletronico",
+        "situacao": "aviso",
+        "numero_processo": "012/2026",
+        "objeto": "Aquisição de gêneros alimentícios para a merenda escolar",
+        "orgao": "Secretaria Municipal de Educação",
+        "valor_estimado_centavos": 125000000,
+        "data_abertura": "2026-03-25"
+      },
+      "scores": {"posicao_bm25": 1, "posicao_vetorial": 3, "rrf": 0.03227, "rerank": null}
+    },
+    {
+      "ato_id": "a07e55d19c3b8f20",
+      "chunk_id": 7,
+      "titulo": "EXTRATO DE CONTRATO Nº 045/2026",
+      "tipo": "contrato",
+      "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+      "data": "2026-04-02",
+      "pagina_inicio": 11,
+      "url_pdf": "https://exemplo.invalid/diarios/2408102/2026-04-02.pdf#page=11",
+      "snippet": [
+        {"texto": "Fornecimento de ", "destaque": false},
+        {"texto": "merenda", "destaque": true},
+        {"texto": " para as unidades de educação infantil.", "destaque": false}
+      ],
+      "campos": {
+        "tipo": "contrato",
+        "moeda": "BRL",
+        "eh_aditivo": false,
+        "numero_contrato": "045/2026",
+        "contratado_nome": "Empresa Exemplo de Alimentos Ltda",
+        "contratado_cnpj": "11222333000181",
+        "objeto": "Fornecimento de merenda para as unidades de educação infantil",
+        "valor_centavos": 48990000,
+        "vigencia_inicio": "2026-04-01",
+        "vigencia_fim": "2027-03-31"
+      },
+      "scores": {"posicao_bm25": 4, "posicao_vetorial": 1, "rrf": 0.03159, "rerank": null}
+    },
+    {
+      "ato_id": "c5d2e8f1a9b04e37",
+      "chunk_id": 12,
+      "titulo": "PORTARIA Nº 210/2026",
+      "tipo": "portaria",
+      "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+      "data": "2026-02-18",
+      "pagina_inicio": 2,
+      "url_pdf": "https://exemplo.invalid/diarios/2408102/2026-02-18.pdf#page=2",
+      "snippet": [
+        {"texto": "Designa comissão de fiscalização do programa de ", "destaque": false},
+        {"texto": "merenda escolar", "destaque": true},
+        {"texto": ".", "destaque": false}
+      ],
+      "campos": null,
+      "scores": {"posicao_bm25": null, "posicao_vetorial": 2, "rrf": 0.01613, "rerank": null}
+    }
+  ],
+  "debug": {
+    "consulta_normalizada": "merend escolar",
+    "latencia_ms": {
+      "normalizacao": 0.4,
+      "embedding": 18.2,
+      "bm25": 3.1,
+      "vetorial": 6.7,
+      "fusao": 0.2,
+      "rerank": 0.0,
+      "hidratacao": 1.9
+    },
+    "n_candidatos_bm25": 50,
+    "n_candidatos_vetorial": 50
+  }
+}

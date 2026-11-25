@@ -1,0 +1,1416 @@
+{
+  "components": {
+    "schemas": {
+      "AtoDetalhe": {
+        "additionalProperties": false,
+        "properties": {
+          "ato_id": {
+            "title": "Ato Id",
+            "type": "string"
+          },
+          "campos": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "contrato": "#/components/schemas/CamposContrato",
+                    "licitacao": "#/components/schemas/CamposLicitacao"
+                  },
+                  "propertyName": "tipo"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CamposLicitacao"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CamposContrato"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campos"
+          },
+          "edicao": {
+            "$ref": "#/components/schemas/EdicaoResumo"
+          },
+          "municipio": {
+            "$ref": "#/components/schemas/Municipio"
+          },
+          "pagina_fim": {
+            "title": "Pagina Fim",
+            "type": "integer"
+          },
+          "pagina_inicio": {
+            "title": "Pagina Inicio",
+            "type": "integer"
+          },
+          "texto": {
+            "title": "Texto",
+            "type": "string"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoAto"
+          },
+          "titulo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titulo"
+          }
+        },
+        "required": [
+          "ato_id",
+          "titulo",
+          "tipo",
+          "municipio",
+          "pagina_inicio",
+          "pagina_fim",
+          "texto",
+          "campos",
+          "edicao"
+        ],
+        "title": "AtoDetalhe",
+        "type": "object"
+      },
+      "AtoResumo": {
+        "additionalProperties": false,
+        "properties": {
+          "ato_id": {
+            "title": "Ato Id",
+            "type": "string"
+          },
+          "data": {
+            "format": "date",
+            "title": "Data",
+            "type": "string"
+          },
+          "municipio": {
+            "$ref": "#/components/schemas/Municipio"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoAto"
+          },
+          "titulo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titulo"
+          },
+          "url_pdf": {
+            "title": "Url Pdf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ato_id",
+          "titulo",
+          "tipo",
+          "municipio",
+          "data",
+          "url_pdf"
+        ],
+        "title": "AtoResumo",
+        "type": "object"
+      },
+      "CamposContrato": {
+        "additionalProperties": false,
+        "properties": {
+          "contratado_cnpj": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contratado Cnpj"
+          },
+          "contratado_nome": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contratado Nome"
+          },
+          "eh_aditivo": {
+            "default": false,
+            "title": "Eh Aditivo",
+            "type": "boolean"
+          },
+          "moeda": {
+            "default": "BRL",
+            "enum": [
+              "BRL",
+              "EUR"
+            ],
+            "title": "Moeda",
+            "type": "string"
+          },
+          "numero_contrato": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Contrato"
+          },
+          "objeto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objeto"
+          },
+          "tipo": {
+            "const": "contrato",
+            "default": "contrato",
+            "title": "Tipo",
+            "type": "string"
+          },
+          "valor_centavos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Centavos"
+          },
+          "vigencia_fim": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vigencia Fim"
+          },
+          "vigencia_inicio": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vigencia Inicio"
+          }
+        },
+        "title": "CamposContrato",
+        "type": "object"
+      },
+      "CamposLicitacao": {
+        "additionalProperties": false,
+        "properties": {
+          "data_abertura": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data Abertura"
+          },
+          "modalidade": {
+            "anyOf": [
+              {
+                "enum": [
+                  "pregao_eletronico",
+                  "pregao_presencial",
+                  "concorrencia",
+                  "tomada_de_precos",
+                  "convite",
+                  "dispensa",
+                  "inexigibilidade",
+                  "chamamento_publico",
+                  "outra"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modalidade"
+          },
+          "moeda": {
+            "default": "BRL",
+            "enum": [
+              "BRL",
+              "EUR"
+            ],
+            "title": "Moeda",
+            "type": "string"
+          },
+          "numero_processo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Processo"
+          },
+          "objeto": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Objeto"
+          },
+          "orgao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Orgao"
+          },
+          "situacao": {
+            "anyOf": [
+              {
+                "enum": [
+                  "aviso",
+                  "resultado",
+                  "homologacao",
+                  "revogacao",
+                  "outra"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Situacao"
+          },
+          "tipo": {
+            "const": "licitacao",
+            "default": "licitacao",
+            "title": "Tipo",
+            "type": "string"
+          },
+          "valor_estimado_centavos": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valor Estimado Centavos"
+          }
+        },
+        "title": "CamposLicitacao",
+        "type": "object"
+      },
+      "ConfigAvaliada": {
+        "additionalProperties": false,
+        "properties": {
+          "latencia_ms_p50": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencia Ms P50"
+          },
+          "latencia_ms_p95": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latencia Ms P95"
+          },
+          "metricas": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/IntervaloMetrica"
+            },
+            "title": "Metricas",
+            "type": "object"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          }
+        },
+        "required": [
+          "nome",
+          "metricas",
+          "latencia_ms_p50",
+          "latencia_ms_p95"
+        ],
+        "title": "ConfigAvaliada",
+        "type": "object"
+      },
+      "DebugBusca": {
+        "additionalProperties": false,
+        "properties": {
+          "consulta_normalizada": {
+            "title": "Consulta Normalizada",
+            "type": "string"
+          },
+          "latencia_ms": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Latencia Ms",
+            "type": "object"
+          },
+          "n_candidatos_bm25": {
+            "title": "N Candidatos Bm25",
+            "type": "integer"
+          },
+          "n_candidatos_vetorial": {
+            "title": "N Candidatos Vetorial",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "consulta_normalizada",
+          "latencia_ms",
+          "n_candidatos_bm25",
+          "n_candidatos_vetorial"
+        ],
+        "title": "DebugBusca",
+        "type": "object"
+      },
+      "EdicaoResumo": {
+        "additionalProperties": false,
+        "properties": {
+          "data": {
+            "format": "date",
+            "title": "Data",
+            "type": "string"
+          },
+          "extra": {
+            "title": "Extra",
+            "type": "boolean"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "metodo_extracao": {
+            "enum": [
+              "nativo",
+              "ocr",
+              "misto"
+            ],
+            "title": "Metodo Extracao",
+            "type": "string"
+          },
+          "numero_edicao": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Numero Edicao"
+          },
+          "qualidade_texto": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Qualidade Texto"
+          },
+          "url_pdf": {
+            "title": "Url Pdf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "data",
+          "numero_edicao",
+          "extra",
+          "url_pdf",
+          "qualidade_texto",
+          "metodo_extracao"
+        ],
+        "title": "EdicaoResumo",
+        "type": "object"
+      },
+      "ErroAPI": {
+        "additionalProperties": false,
+        "properties": {
+          "codigo": {
+            "enum": [
+              "consulta_invalida",
+              "limite_de_taxa",
+              "indice_indisponivel",
+              "nao_encontrado"
+            ],
+            "title": "Codigo",
+            "type": "string"
+          },
+          "mensagem": {
+            "title": "Mensagem",
+            "type": "string"
+          }
+        },
+        "required": [
+          "codigo",
+          "mensagem"
+        ],
+        "title": "ErroAPI",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "IntervaloMetrica": {
+        "additionalProperties": false,
+        "properties": {
+          "ic95_inf": {
+            "title": "Ic95 Inf",
+            "type": "number"
+          },
+          "ic95_sup": {
+            "title": "Ic95 Sup",
+            "type": "number"
+          },
+          "valor": {
+            "title": "Valor",
+            "type": "number"
+          }
+        },
+        "required": [
+          "valor",
+          "ic95_inf",
+          "ic95_sup"
+        ],
+        "title": "IntervaloMetrica",
+        "type": "object"
+      },
+      "ModoBusca": {
+        "enum": [
+          "hibrido",
+          "bm25",
+          "vetorial"
+        ],
+        "title": "ModoBusca",
+        "type": "string"
+      },
+      "Municipio": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "nome": {
+            "title": "Nome",
+            "type": "string"
+          },
+          "uf": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uf"
+          }
+        },
+        "required": [
+          "id",
+          "nome"
+        ],
+        "title": "Municipio",
+        "type": "object"
+      },
+      "MunicipioCobertura": {
+        "additionalProperties": false,
+        "properties": {
+          "data_max": {
+            "format": "date",
+            "title": "Data Max",
+            "type": "string"
+          },
+          "data_min": {
+            "format": "date",
+            "title": "Data Min",
+            "type": "string"
+          },
+          "municipio": {
+            "$ref": "#/components/schemas/Municipio"
+          },
+          "n_atos": {
+            "title": "N Atos",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "municipio",
+          "n_atos",
+          "data_min",
+          "data_max"
+        ],
+        "title": "MunicipioCobertura",
+        "type": "object"
+      },
+      "RespostaBusca": {
+        "additionalProperties": false,
+        "properties": {
+          "consulta": {
+            "title": "Consulta",
+            "type": "string"
+          },
+          "debug": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DebugBusca"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "modo": {
+            "$ref": "#/components/schemas/ModoBusca"
+          },
+          "rerank_aplicado": {
+            "title": "Rerank Aplicado",
+            "type": "boolean"
+          },
+          "resultados": {
+            "items": {
+              "$ref": "#/components/schemas/ResultadoItem"
+            },
+            "title": "Resultados",
+            "type": "array"
+          }
+        },
+        "required": [
+          "consulta",
+          "modo",
+          "rerank_aplicado",
+          "resultados"
+        ],
+        "title": "RespostaBusca",
+        "type": "object"
+      },
+      "ResultadoItem": {
+        "additionalProperties": false,
+        "properties": {
+          "ato_id": {
+            "title": "Ato Id",
+            "type": "string"
+          },
+          "campos": {
+            "anyOf": [
+              {
+                "discriminator": {
+                  "mapping": {
+                    "contrato": "#/components/schemas/CamposContrato",
+                    "licitacao": "#/components/schemas/CamposLicitacao"
+                  },
+                  "propertyName": "tipo"
+                },
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/CamposLicitacao"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CamposContrato"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Campos"
+          },
+          "chunk_id": {
+            "title": "Chunk Id",
+            "type": "integer"
+          },
+          "data": {
+            "format": "date",
+            "title": "Data",
+            "type": "string"
+          },
+          "municipio": {
+            "$ref": "#/components/schemas/Municipio"
+          },
+          "pagina_inicio": {
+            "minimum": 1.0,
+            "title": "Pagina Inicio",
+            "type": "integer"
+          },
+          "scores": {
+            "$ref": "#/components/schemas/ScoresResultado"
+          },
+          "snippet": {
+            "items": {
+              "$ref": "#/components/schemas/TrechoSnippet"
+            },
+            "title": "Snippet",
+            "type": "array"
+          },
+          "tipo": {
+            "$ref": "#/components/schemas/TipoAto"
+          },
+          "titulo": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Titulo"
+          },
+          "url_pdf": {
+            "title": "Url Pdf",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ato_id",
+          "chunk_id",
+          "titulo",
+          "tipo",
+          "municipio",
+          "data",
+          "pagina_inicio",
+          "url_pdf",
+          "snippet",
+          "campos",
+          "scores"
+        ],
+        "title": "ResultadoItem",
+        "type": "object"
+      },
+      "ResumoAvaliacao": {
+        "additionalProperties": false,
+        "properties": {
+          "commit": {
+            "title": "Commit",
+            "type": "string"
+          },
+          "configs": {
+            "items": {
+              "$ref": "#/components/schemas/ConfigAvaliada"
+            },
+            "title": "Configs",
+            "type": "array"
+          },
+          "gerado_em": {
+            "format": "date-time",
+            "title": "Gerado Em",
+            "type": "string"
+          },
+          "golden_versao": {
+            "title": "Golden Versao",
+            "type": "string"
+          },
+          "indice_hash": {
+            "title": "Indice Hash",
+            "type": "string"
+          },
+          "n_perguntas_teste": {
+            "title": "N Perguntas Teste",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "gerado_em",
+          "golden_versao",
+          "n_perguntas_teste",
+          "indice_hash",
+          "commit",
+          "configs"
+        ],
+        "title": "ResumoAvaliacao",
+        "type": "object"
+      },
+      "Saude": {
+        "additionalProperties": false,
+        "properties": {
+          "indice_gerado_em": {
+            "format": "date-time",
+            "title": "Indice Gerado Em",
+            "type": "string"
+          },
+          "indice_versao": {
+            "title": "Indice Versao",
+            "type": "string"
+          },
+          "modelos": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "title": "Modelos",
+            "type": "object"
+          },
+          "n_atos": {
+            "title": "N Atos",
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "ok",
+              "iniciando"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "indice_versao",
+          "indice_gerado_em",
+          "n_atos",
+          "modelos"
+        ],
+        "title": "Saude",
+        "type": "object"
+      },
+      "ScoresResultado": {
+        "additionalProperties": false,
+        "properties": {
+          "posicao_bm25": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posicao Bm25"
+          },
+          "posicao_vetorial": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Posicao Vetorial"
+          },
+          "rerank": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rerank"
+          },
+          "rrf": {
+            "title": "Rrf",
+            "type": "number"
+          }
+        },
+        "required": [
+          "posicao_bm25",
+          "posicao_vetorial",
+          "rrf"
+        ],
+        "title": "ScoresResultado",
+        "type": "object"
+      },
+      "TemaAlerta": {
+        "additionalProperties": false,
+        "properties": {
+          "canal_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Canal Url"
+          },
+          "descricao": {
+            "title": "Descricao",
+            "type": "string"
+          },
+          "recentes": {
+            "items": {
+              "$ref": "#/components/schemas/AtoResumo"
+            },
+            "title": "Recentes",
+            "type": "array"
+          },
+          "slug": {
+            "title": "Slug",
+            "type": "string"
+          },
+          "titulo": {
+            "title": "Titulo",
+            "type": "string"
+          }
+        },
+        "required": [
+          "slug",
+          "titulo",
+          "descricao",
+          "canal_url",
+          "recentes"
+        ],
+        "title": "TemaAlerta",
+        "type": "object"
+      },
+      "TipoAto": {
+        "enum": [
+          "licitacao",
+          "contrato",
+          "portaria",
+          "decreto",
+          "outro"
+        ],
+        "title": "TipoAto",
+        "type": "string"
+      },
+      "TrechoSnippet": {
+        "additionalProperties": false,
+        "properties": {
+          "destaque": {
+            "title": "Destaque",
+            "type": "boolean"
+          },
+          "texto": {
+            "title": "Texto",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texto",
+          "destaque"
+        ],
+        "title": "TrechoSnippet",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "Busca sobre diários oficiais municipais e dados de licitação.",
+    "title": "diarios-rag",
+    "version": "0.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/alertas/temas": {
+      "get": {
+        "description": "Temas monitorados e os últimos atos que casaram com cada um.",
+        "operationId": "listar_temas_alerta",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/TemaAlerta"
+                  },
+                  "title": "Response Listar Temas Alerta",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Listar temas de alerta",
+        "tags": [
+          "catalogo"
+        ]
+      }
+    },
+    "/atos/{ato_id}": {
+      "get": {
+        "description": "Texto completo, campos extraídos e metadados da edição de um ato.",
+        "operationId": "obter_ato",
+        "parameters": [
+          {
+            "description": "Identificador do ato.",
+            "in": "path",
+            "name": "ato_id",
+            "required": true,
+            "schema": {
+              "description": "Identificador do ato.",
+              "title": "Ato Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AtoDetalhe"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Recurso não encontrado."
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Detalhar ato",
+        "tags": [
+          "atos"
+        ]
+      }
+    },
+    "/eval/summary": {
+      "get": {
+        "description": "Métricas da última avaliação, com intervalos de confiança de 95%.",
+        "operationId": "resumo_avaliacao",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumoAvaliacao"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Resumo da avaliação",
+        "tags": [
+          "catalogo"
+        ]
+      }
+    },
+    "/health": {
+      "get": {
+        "description": "Estado do índice e dos modelos. Responde 503 enquanto a API inicia.",
+        "operationId": "saude",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Saude"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Saúde da API",
+        "tags": [
+          "saude"
+        ]
+      }
+    },
+    "/municipios": {
+      "get": {
+        "description": "Municípios cobertos, com número de atos e intervalo de datas.",
+        "operationId": "listar_municipios",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MunicipioCobertura"
+                  },
+                  "title": "Response Listar Municipios",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Listar municípios",
+        "tags": [
+          "catalogo"
+        ]
+      }
+    },
+    "/search": {
+      "get": {
+        "description": "Busca híbrida (BM25 + vetorial, com rerank opcional) sobre os atos indexados.",
+        "operationId": "buscar",
+        "parameters": [
+          {
+            "description": "Texto da consulta.",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "description": "Texto da consulta.",
+              "maxLength": 300,
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Códigos IBGE (repetível).",
+            "in": "query",
+            "name": "municipio_id",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "type": "string"
+                  },
+                  "maxItems": 20,
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Códigos IBGE (repetível).",
+              "title": "Municipio Id"
+            }
+          },
+          {
+            "description": "Tipos de ato (repetível).",
+            "in": "query",
+            "name": "tipo",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "items": {
+                    "$ref": "#/components/schemas/TipoAto"
+                  },
+                  "type": "array"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Tipos de ato (repetível).",
+              "title": "Tipo"
+            }
+          },
+          {
+            "description": "Data mínima (ISO 8601).",
+            "in": "query",
+            "name": "data_inicio",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Data mínima (ISO 8601).",
+              "title": "Data Inicio"
+            }
+          },
+          {
+            "description": "Data máxima (ISO 8601).",
+            "in": "query",
+            "name": "data_fim",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Data máxima (ISO 8601).",
+              "title": "Data Fim"
+            }
+          },
+          {
+            "description": "Número de resultados.",
+            "in": "query",
+            "name": "limite",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "description": "Número de resultados.",
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limite",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Estratégia de busca.",
+            "in": "query",
+            "name": "modo",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/ModoBusca",
+              "default": "hibrido",
+              "description": "Estratégia de busca."
+            }
+          },
+          {
+            "description": "Aplicar rerank, se habilitado.",
+            "in": "query",
+            "name": "rerank",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Aplicar rerank, se habilitado.",
+              "title": "Rerank",
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Incluir latências e candidatos.",
+            "in": "query",
+            "name": "debug",
+            "required": false,
+            "schema": {
+              "default": false,
+              "description": "Incluir latências e candidatos.",
+              "title": "Debug",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RespostaBusca"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Parâmetros inválidos."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Limite de taxa atingido."
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErroAPI"
+                }
+              }
+            },
+            "description": "Índice indisponível ou carregando."
+          }
+        },
+        "summary": "Buscar atos",
+        "tags": [
+          "busca"
+        ]
+      }
+    }
+  }
+}

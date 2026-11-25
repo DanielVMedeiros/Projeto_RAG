@@ -1,0 +1,18 @@
+{
+  "gerado_em": "2026-05-01T12:00:00Z",
+  "golden_versao": "exemplo",
+  "n_perguntas_teste": 0,
+  "indice_hash": "exemplo",
+  "commit": "0000000",
+  "configs": [
+    {
+      "nome": "exemplo/bm25",
+      "metricas": {
+        "recall@10": {"valor": 0.5, "ic95_inf": 0.4, "ic95_sup": 0.6},
+        "mrr@10": {"valor": 0.3, "ic95_inf": 0.2, "ic95_sup": 0.4}
+      },
+      "latencia_ms_p50": null,
+      "latencia_ms_p95": null
+    }
+  ]
+}

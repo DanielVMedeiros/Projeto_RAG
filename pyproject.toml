@@ -1,0 +1,50 @@
+[project]
+name = "diarios-rag"
+version = "0.0.0"
+description = "Busca e alertas sobre diários oficiais e dados de licitação em português."
+requires-python = ">=3.12,<3.13"
+dependencies = ["diarios-core", "diarios-api", "diarios-pipeline", "diarios-eval"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend/core", "backend/api", "backend/pipeline", "backend/eval"]
+
+[tool.uv.sources]
+diarios-core = { workspace = true }
+diarios-api = { workspace = true }
+diarios-pipeline = { workspace = true }
+diarios-eval = { workspace = true }
+
+[dependency-groups]
+dev = ["ruff>=0.8", "mypy>=1.13", "pytest>=8.3", "httpx>=0.28"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["frontend", ".agents", ".claude"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF", "N"]
+
+[tool.mypy]
+python_version = "3.12"
+plugins = ["pydantic.mypy"]
+warn_unused_configs = true
+check_untyped_defs = true
+disallow_untyped_defs = true
+explicit_package_bases = true
+mypy_path = ["backend/core", "backend/api", "backend/pipeline", "backend/eval", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/core/tests", "backend/api/tests", "backend/pipeline/tests", "backend/eval/tests", "scripts/tests", "tests"]
+addopts = "-m 'not integration' --strict-markers --import-mode=importlib"
+filterwarnings = ["ignore:Using `httpx` with `starlette.testclient`"]
+markers = ["integration: precisa de rede ou de modelo grande; fora de `make test`"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["diarios_core", "diarios_api", "diarios_pipeline", "diarios_eval"]

@@ -1,0 +1,29 @@
+{
+  "ato_id": "3f9a1c0b7d2e4a61",
+  "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 012/2026",
+  "tipo": "licitacao",
+  "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+  "pagina_inicio": 4,
+  "pagina_fim": 4,
+  "texto": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 012/2026\nProcesso nº 012/2026. Objeto: aquisição de gêneros alimentícios para a merenda escolar da rede municipal de ensino. Valor estimado: R$ 1.250.000,00. Abertura: 25/03/2026, às 9h. Edital disponível no portal de compras. Texto de exemplo.",
+  "campos": {
+    "tipo": "licitacao",
+    "moeda": "BRL",
+    "modalidade": "pregao_eletronico",
+    "situacao": "aviso",
+    "numero_processo": "012/2026",
+    "objeto": "Aquisição de gêneros alimentícios para a merenda escolar",
+    "orgao": "Secretaria Municipal de Educação",
+    "valor_estimado_centavos": 125000000,
+    "data_abertura": "2026-03-25"
+  },
+  "edicao": {
+    "id": "querido_diario:2408102-2026-03-10",
+    "data": "2026-03-10",
+    "numero_edicao": "5123",
+    "extra": false,
+    "url_pdf": "https://exemplo.invalid/diarios/2408102/2026-03-10.pdf",
+    "qualidade_texto": 0.97,
+    "metodo_extracao": "nativo"
+  }
+}

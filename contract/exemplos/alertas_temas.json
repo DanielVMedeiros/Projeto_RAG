@@ -1,0 +1,25 @@
+[
+  {
+    "slug": "merenda",
+    "titulo": "Merenda escolar",
+    "descricao": "Licitações e contratos de alimentação escolar.",
+    "canal_url": "https://t.me/exemplo_canal_merenda",
+    "recentes": [
+      {
+        "ato_id": "3f9a1c0b7d2e4a61",
+        "titulo": "AVISO DE LICITAÇÃO - PREGÃO ELETRÔNICO Nº 012/2026",
+        "tipo": "licitacao",
+        "municipio": {"id": "2408102", "nome": "Natal", "uf": "RN"},
+        "data": "2026-03-10",
+        "url_pdf": "https://exemplo.invalid/diarios/2408102/2026-03-10.pdf#page=4"
+      }
+    ]
+  },
+  {
+    "slug": "transporte-escolar",
+    "titulo": "Transporte escolar",
+    "descricao": "Contratações de transporte de estudantes.",
+    "canal_url": null,
+    "recentes": []
+  }
+]

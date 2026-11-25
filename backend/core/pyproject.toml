@@ -1,0 +1,15 @@
+[project]
+name = "diarios-core"
+version = "0.0.0"
+description = "Biblioteca compartilhada: contrato, texto, busca e índice (sem FastAPI)."
+requires-python = ">=3.12,<3.13"
+# R00.2: nada de FastAPI, PyMuPDF, ocrmypdf ou bibliotecas de LLM aqui.
+dependencies = ["pydantic>=2.10"]
+
+[build-system]
+requires = ["uv_build>=0.9,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "diarios_core"
+module-root = ""

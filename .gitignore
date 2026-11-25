@@ -1,3 +1,20 @@
 .claude/
+.agents/
 CLAUDE.md
 skills-lock.json
+# frontend
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+# backend (python)
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+# segredos e dados locais
+.env
+# data/: artefatos locais (índice, modelos, warehouse). Só data/eval/ é versionado.
+/data/*
+!/data/eval/

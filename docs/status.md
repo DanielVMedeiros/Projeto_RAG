@@ -1,0 +1,236 @@
+# Status do projeto
+
+Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não edite à mão: ele é refeito a cada mudança.
+
+Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
+
+**Geral:** `██░░░░░░░░░░░░░░░░░░` 12/119 tarefas feitas, 0 aprovadas.
+
+## Specs, na ordem de construção
+
+| Spec | Parte | Status | Progresso | Detalhe |
+|------|-------|--------|-----------|---------|
+| [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | 👀 aguardando aprovação | `██████████` | 10/10 feitas, 10 aguardando aprovação |
+| [05](specs/05-ingestao.md) | Ingestão e extração de texto | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
+| [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | ⬜ não iniciada | `░░░░░░░░░░` | 0/9 feitas |
+| [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
+| [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 1 aguardando aprovação, 2 parciais |
+| [01](specs/01-front.md) | Front | 🟨 parcial | `░░░░░░░░░░` | 1/22 feitas, 1 aguardando aprovação, 2 parciais |
+| [07](specs/07-avaliacao.md) | Avaliação | ⬜ não iniciada | `░░░░░░░░░░` | 0/11 feitas |
+| [06](specs/06-extracao-estruturada.md) | Extração estruturada | 🟨 parcial | `░░░░░░░░░░` | 0/10 feitas, 1 parcial |
+| [08](specs/08-alertas.md) | Alertas | ⬜ não iniciada | `░░░░░░░░░░` | 0/10 feitas |
+| [09](specs/09-ci-deploy-docs.md) | CI, deploy e documentação | 🟨 parcial | `░░░░░░░░░░` | 0/12 feitas, 1 parcial |
+
+## Marcos
+
+- **M1. Fatia vertical:** 00 👀 05 ⬜ 04 ⬜ 03 ⬜ 02 🟨 01 🟨
+- **M2. Linha de base:** 07 ⬜
+- **M3. Qualidade:** 04 ⬜ 06 🟨 03 ⬜ 07 ⬜
+- **M4. Produto:** 08 ⬜ 09 🟨
+
+## Em aberto agora
+
+### 👀 Aguardando aprovação (12)
+
+- **00** Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
+- **00** Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
+- **00** Escrever `core.contrato` e os exemplos em `contract/exemplos/`
+- **00** Escrever `core.warehouse` (criação, migrações, helpers de conexão)
+- **00** Criar o Makefile com os alvos do `CLAUDE.md`
+- **00** Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
+- **00** Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
+- **00** Escrever `.env.example`
+- **00** Criar `ci.yml` mínimo (lint e test)
+- **00** Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
+- **02** Exportar OpenAPI determinístico (spec 00, R00.4)
+- **01** Mocks MSW alimentados por `contract/exemplos/` (spec 00)
+
+### 🟨 Parcial (6)
+
+- **02** App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
+- **02** Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
+- **01** Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
+- **01** Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (spec 00: tokens prontos; falta a regra de lint)
+- **06** Schemas e validadores com testes (spec 00: schemas em `backend/core/diarios_core/schemas/atos.py`; faltam os validadores do R06.2)
+- **09** `ci.yml` completo com cache e regra de regressão (spec 00: `ci.yml` mínimo com lint, test e cache de uv e npm)
+
+## Tarefas por spec
+
+<details>
+<summary>👀 <b>00. Repositório, contrato e dados compartilhados</b>: 10/10 feitas, 10 aguardando aprovação</summary>
+
+- 👀 Criar o repositório, a estrutura de pastas e o `pyproject.toml` raiz do workspace
+- 👀 Configurar ruff, mypy (estrito no `core`), pytest e o marcador `integration`
+- 👀 Escrever `core.contrato` e os exemplos em `contract/exemplos/`
+- 👀 Escrever `core.warehouse` (criação, migrações, helpers de conexão)
+- 👀 Criar o Makefile com os alvos do `CLAUDE.md`
+- 👀 Gerar `contract/openapi.json` e o schema TypeScript, com checagem de diff
+- 👀 Criar o esqueleto do `frontend/` (Vite, TypeScript estrito, ESLint, Vitest)
+- 👀 Escrever `.env.example`
+- 👀 Criar `ci.yml` mínimo (lint e test)
+- 👀 Criar `docs/adr/0000-template.md` (contexto, decisão, alternativas, consequências, evidência)
+
+</details>
+
+<details>
+<summary>⬜ <b>05. Ingestão e extração de texto</b>: 0/12 feitas</summary>
+
+- ⬜ Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação
+- ⬜ `config/municipios.yml` e carregador
+- ⬜ Download com hash e idempotência
+- ⬜ Extração nativa com ordenação por colunas
+- ⬜ Detecção de escaneado e OCR
+- ⬜ Vocabulário e métrica de qualidade
+- ⬜ Mascaramento de CPF e testes
+- ⬜ Gravação em `edicoes` e `paginas`
+- ⬜ CLI `pipeline ingest` com logs JSON
+- ⬜ Comparação com o `txt` da fonte e ADR 0008
+- ⬜ ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
+- ⬜ (Opcional) adaptador do Diário da República
+
+</details>
+
+<details>
+<summary>⬜ <b>04. Segmentação em atos e chunking</b>: 0/9 feitas</summary>
+
+- ⬜ Normalização de linha e remoção de cabeçalhos e rodapés repetidos
+- ⬜ Carregador de `padroes.yml` e testes em tabela
+- ⬜ Segmentador por cabeçalho com classificação de tipo
+- ⬜ Fallback por parágrafo
+- ⬜ Chunking por ato com divisão por seção e contagem de tokens
+- ⬜ Estratégia `janela_fixa` e mapeamento para ato
+- ⬜ Anotar a amostra e escrever `make eval-segmentacao`
+- ⬜ Fixtures de regressão
+- ⬜ ADR 0002 (chunking por ato) com a tabela de resultados
+
+</details>
+
+<details>
+<summary>⬜ <b>03. Núcleo de busca e índice</b>: 0/12 feitas</summary>
+
+- ⬜ `normalizar_para_busca` com stopwords e testes de simetria
+- ⬜ Esquema do índice e `construir_indice` com relatório de tamanho
+- ⬜ `Embedder` ONNX com prefixos, pooling e quantização
+- ⬜ BM25 via FTS5 com sanitização
+- ⬜ Vetorial via sqlite-vec com filtros (e medição das duas estratégias)
+- ⬜ RRF, deduplicação por ato e determinismo
+- ⬜ Snippet em Python
+- ⬜ Rerank ONNX opcional
+- ⬜ Hidratação e latência por estágio
+- ⬜ CLI `diarios search`
+- ⬜ Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas
+- ⬜ ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial)
+
+</details>
+
+<details>
+<summary>🟨 <b>02. API</b>: 1/11 feitas, 1 aguardando aprovação, 2 parciais</summary>
+
+- 🟨 App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
+- 🟨 Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
+- ⬜ `GET /search` com validação e tradução para `ConsultaBusca`
+- ⬜ `GET /atos/{id}`, `/municipios`, `/alertas/temas`, `/eval/summary`
+- ⬜ `/health` com estado de inicialização
+- ⬜ CORS, rate limit e cabeçalhos de cache
+- ⬜ Logs JSON com latência por estágio e IP em hash
+- ⬜ Cache LRU de embeddings de consulta
+- 👀 Exportar OpenAPI determinístico (spec 00, R00.4)
+- ⬜ Script de benchmark e registro de p95 e RSS
+- ⬜ Testes de contrato e de borda
+
+</details>
+
+<details>
+<summary>🟨 <b>01. Front</b>: 1/22 feitas, 1 aguardando aprovação, 2 parciais</summary>
+
+- 🟨 Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
+- 👀 Mocks MSW alimentados por `contract/exemplos/` (spec 00)
+- ⬜ Estado da busca na URL (hook `useBuscaUrl`) com testes
+- ⬜ Barra de busca, filtros e debounce com cancelamento
+- ⬜ Componente de resultado com snippet, chips e campos extraídos
+- ⬜ Hook `useBackendWake` e o estado "servidor acordando"
+- ⬜ Tela de ato
+- ⬜ Modo avançado com debug e posições por retriever
+- ⬜ Tela de alertas
+- ⬜ Tela de avaliação (tabela e gráfico)
+- ⬜ Estados vazio e de erro
+- ⬜ Acessibilidade e testes com axe
+- ⬜ Tema claro e escuro
+- ⬜ Smoke test no Playwright
+- ⬜ Medir o bundle e registrar o número
+- 🟨 Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (spec 00: tokens prontos; falta a regra de lint)
+- ⬜ `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
+- ⬜ `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
+- ⬜ Rotas sob demanda e pré-carregamento por intenção
+- ⬜ `staleTime` por endpoint e `keepPreviousData` na busca
+- ⬜ View transitions lista para ato, com variante sem movimento
+- ⬜ Medir LCP e CLS com Lighthouse e registrar em `docs/medidas.md`
+
+</details>
+
+<details>
+<summary>⬜ <b>07. Avaliação</b>: 0/11 feitas</summary>
+
+- ⬜ Formato do golden set e validador
+- ⬜ Escrever à mão as 30 perguntas iniciais
+- ⬜ Gerador sintético com filtro de trigramas
+- ⬜ Revisão do split de teste e registro da taxa de rejeição
+- ⬜ Métricas no nível do ato e bootstrap
+- ⬜ Runner de configurações nomeadas (ablação)
+- ⬜ Relatórios por `tipo_pergunta` e por `origem`
+- ⬜ Saída `latest.json` e `relatorio.md`
+- ⬜ Índice mini, `eval-mini` e regra de regressão no CI
+- ⬜ Ajuste de hiperparâmetros no dev
+- ⬜ Script e documento de análise de erros
+
+</details>
+
+<details>
+<summary>🟨 <b>06. Extração estruturada</b>: 0/10 feitas, 1 parcial</summary>
+
+- 🟨 Schemas e validadores com testes (spec 00: schemas em `backend/core/diarios_core/schemas/atos.py`; faltam os validadores do R06.2)
+- ⬜ Protocol `ExtratorLLM` e `ExtratorFake`
+- ⬜ Extrator Gemini com saída estruturada e limite de taxa
+- ⬜ Extrator Ollama com saída estruturada
+- ⬜ Prompt v1 e exemplos
+- ⬜ Retry com mensagem de erro de validação
+- ⬜ Cache e teto de chamadas por execução
+- ⬜ CLI `pipeline extract`
+- ⬜ Anotar o gabarito de extração
+- ⬜ Script de avaliação por campo e comparação entre provedores
+
+</details>
+
+<details>
+<summary>⬜ <b>08. Alertas</b>: 0/10 feitas</summary>
+
+- ⬜ Schema e carregador de `config/alertas.yml`
+- ⬜ Casamento por palavra-chave e cosseno sobre atos novos
+- ⬜ Rotular casamentos e calibrar `cos_min` por tema
+- ⬜ Cliente do Telegram com escape e tratamento de 429
+- ⬜ Formatação da mensagem e do resumo
+- ⬜ Idempotência via `alertas_envios`
+- ⬜ `--dry-run` e `--baseline`
+- ⬜ Gravar `alertas_recentes` no índice
+- ⬜ Criar os canais e registrar `canal_url` nos temas
+- ⬜ ADR 0007 (alertas sem estado)
+
+</details>
+
+<details>
+<summary>🟨 <b>09. CI, deploy e documentação</b>: 0/12 feitas, 1 parcial</summary>
+
+- 🟨 `ci.yml` completo com cache e regra de regressão (spec 00: `ci.yml` mínimo com lint, test e cache de uv e npm)
+- ⬜ Varredura de segredos (gitleaks)
+- ⬜ Dockerfile da API e teste local de build com hashes
+- ⬜ `pipeline.yml` com restauração, etapas, publicação em duas fases e deploy hook
+- ⬜ `deploy-web.yml`
+- ⬜ Escolher o host da API, medir cold start e escrever o ADR 0005
+- ⬜ `docs/custos.md` e `docs/medidas.md`
+- ⬜ Diagrama de arquitetura em Mermaid
+- ⬜ Gerar a tabela de ablação do README a partir de `latest.json`
+- ⬜ Escrever os ADRs 0001 a 0009 com a evidência
+- ⬜ README final, licença e seção de dados
+- ⬜ Gravar o GIF ou vídeo da demo
+
+</details>
