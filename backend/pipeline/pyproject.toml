@@ -3,7 +3,14 @@ name = "diarios-pipeline"
 version = "0.0.0"
 description = "Pipeline: ingestão, segmentação, extração, índice e alertas (CLI)."
 requires-python = ">=3.12,<3.13"
-dependencies = ["diarios-core", "typer>=0.15"]
+dependencies = [
+    "diarios-core",
+    "httpx>=0.28",
+    "ocrmypdf>=16",
+    "pymupdf>=1.25",
+    "pyyaml>=6",
+    "typer>=0.15",
+]
 
 [project.scripts]
 pipeline = "diarios_pipeline.cli:app"

@@ -18,7 +18,13 @@ diarios-pipeline = { workspace = true }
 diarios-eval = { workspace = true }
 
 [dependency-groups]
-dev = ["ruff>=0.8", "mypy>=1.13", "pytest>=8.3", "httpx>=0.28"]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "httpx>=0.28",
+    "types-pyyaml>=6.0.12.20261122",
+]
 
 [tool.ruff]
 line-length = 100
