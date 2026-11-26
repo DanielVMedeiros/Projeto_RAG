@@ -7,7 +7,7 @@ from typing import Annotated
 import typer
 
 from diarios_core import warehouse
-from diarios_pipeline.ingestao.fonte import FonteDiarios
+from diarios_pipeline.ingestao.fontes import criar_fonte
 from diarios_pipeline.ingestao.municipios import carregar_municipios
 
 app = typer.Typer(help="Pipeline do diarios-rag.", no_args_is_help=True)
@@ -22,13 +22,6 @@ def principal() -> None:
 def versao() -> None:
     """Mostra a versão da pipeline."""
     typer.echo("diarios-pipeline 0.0.0")
-
-
-def criar_fonte() -> FonteDiarios:
-    """Fonte padrão da ingestão (Querido Diário)."""
-    from diarios_pipeline.ingestao.querido_diario import QueridoDiario
-
-    return QueridoDiario()
 
 
 def _data(valor: str) -> date:
@@ -64,7 +57,7 @@ def ingest(
         raise typer.BadParameter(
             f"município {municipio} não está em {config}", param_hint="--municipio"
         )
-    fonte = criar_fonte()
+    fonte = criar_fonte(municipios[municipio])
     conexao = warehouse.criar(warehouse_path)
     try:
         relatorio = ingerir(

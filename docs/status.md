@@ -4,14 +4,14 @@ Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não
 
 Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
 
-**Geral:** `███░░░░░░░░░░░░░░░░░` 18/119 tarefas feitas, 18 aprovadas.
+**Geral:** `████░░░░░░░░░░░░░░░░` 23/124 tarefas feitas, 18 aprovadas.
 
 ## Specs, na ordem de construção
 
 | Spec | Parte | Status | Progresso | Detalhe |
 |------|-------|--------|-----------|---------|
 | [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | ✅ pronta | `██████████` | 10/10 feitas |
-| [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `█████░░░░░` | 6/12 feitas, 4 parciais |
+| [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `██████░░░░` | 11/17 feitas, 5 aguardando aprovação, 1 parcial |
 | [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | ⬜ não iniciada | `░░░░░░░░░░` | 0/9 feitas |
 | [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
 | [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 2 parciais |
@@ -30,11 +30,16 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 
 ## Em aberto agora
 
-### 🟨 Parcial (10)
+### 👀 Aguardando aprovação (5)
 
-- **05** Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação (Protocol pronto; falta o cliente, que depende de confirmar o esquema da API como pede o R05.2)
-- **05** `config/municipios.yml` e carregador (carregador e exemplos prontos; falta a lista real de municípios, decisão em aberto)
-- **05** Download com hash e idempotência (sha256 e regras de idempotência prontos e testados; o download em si é do cliente `QueridoDiario`)
+- **05** Protocol `FonteDiarios` e seleção do adaptador por município
+- **05** `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
+- **05** Download com hash e idempotência
+- **05** Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
+- **05** Adaptador do diário de Petrópolis
+
+### 🟨 Parcial (7)
+
 - **05** Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - **02** App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
 - **02** Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
@@ -62,18 +67,23 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>🟨 <b>05. Ingestão e extração de texto</b>: 6/12 feitas, 4 parciais</summary>
+<summary>🟨 <b>05. Ingestão e extração de texto</b>: 11/17 feitas, 5 aguardando aprovação, 1 parcial</summary>
 
-- 🟨 Protocol `FonteDiarios` e cliente `QueridoDiario` com backoff e paginação (Protocol pronto; falta o cliente, que depende de confirmar o esquema da API como pede o R05.2)
-- 🟨 `config/municipios.yml` e carregador (carregador e exemplos prontos; falta a lista real de municípios, decisão em aberto)
-- 🟨 Download com hash e idempotência (sha256 e regras de idempotência prontos e testados; o download em si é do cliente `QueridoDiario`)
+- 👀 Protocol `FonteDiarios` e seleção do adaptador por município
+- 👀 `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
+- 👀 Download com hash e idempotência
 - ✅ Extração nativa com ordenação por colunas
 - 🟨 Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - ✅ Vocabulário e métrica de qualidade
 - ✅ Mascaramento de CPF e testes
 - ✅ Gravação em `edicoes` e `paginas`
 - ✅ CLI `pipeline ingest` com logs JSON
-- ⬜ Comparação com o `txt` da fonte e ADR 0008
+- 👀 Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
+- ⬜ Adaptador do diário de São Paulo (falta decidir como ingerir o D.O. em HTML do SEI ePubli, sem PDF por edição)
+- 👀 Adaptador do diário de Petrópolis
+- ⬜ (Opcional) Serra (ES) na DIONET do portal do estado, com suporte a `?subtheme=`
+- ⬜ Decidir como as contratações do PNCP entram no warehouse e escrever o adaptador (R05.16)
+- ⬜ Comparação com o `txt` da fonte e ADR 0008 (falta decidir a linha de base para fontes sem `txt`; incluir o caso do suplemento do Rio de 1.050 páginas de placas e autos de infração, com texto nativo correto e `qualidade_texto` 0,56)
 - ✅ ADR 0006 (mascaramento de dados pessoais; é decisão técnica, não parecer jurídico)
 - ⬜ (Opcional) adaptador do Diário da República
 

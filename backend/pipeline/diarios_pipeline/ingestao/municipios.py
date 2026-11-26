@@ -2,9 +2,13 @@
 
 from datetime import date
 from pathlib import Path
+from typing import Literal
 
 import yaml
 from pydantic import BaseModel, ConfigDict, Field
+
+# Fontes de diário com adaptador (ADR 0010). Todas leem o site oficial, a partir de `url_base`.
+Fonte = Literal["dionet", "petropolis"]
 
 
 class MunicipioConfig(BaseModel):
@@ -14,6 +18,8 @@ class MunicipioConfig(BaseModel):
     nome: str = Field(min_length=1)
     uf: str = Field(pattern=r"^[A-Z]{2}$")
     desde: date
+    fonte: Fonte
+    url_base: str = Field(pattern=r"^https://[^\s/]+(/[^\s]*)?$")
 
 
 class ConfigMunicipios(BaseModel):

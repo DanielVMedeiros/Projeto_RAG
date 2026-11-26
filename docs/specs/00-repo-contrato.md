@@ -166,7 +166,7 @@ CREATE TABLE meta (chave TEXT PRIMARY KEY, valor TEXT NOT NULL);   -- schema_ver
 
 CREATE TABLE edicoes (
   id TEXT PRIMARY KEY,                 -- "{fonte}:{fonte_id}"
-  fonte TEXT NOT NULL,                 -- 'querido_diario' | 'dre'
+  fonte TEXT NOT NULL,                 -- 'dionet' | 'petropolis' | 'dre' (ADR 0010)
   municipio_id TEXT NOT NULL,          -- IBGE (7 dígitos) ou 'PT'
   municipio_nome TEXT NOT NULL,
   uf TEXT,

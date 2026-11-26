@@ -27,8 +27,8 @@ O sistema faz busca e alertas sobre diários oficiais municipais e dados de lici
 ```text
                        GitHub Actions (cron diário)
  ┌───────────────────────────────────────────────────────────────────────┐
- │  Querido Diário ──► ingest ──► segment ──► extract ──► build-index    │
- │   (API pública)     (05)        (04)        (06)          (03)        │
+ │  Diários / PNCP ──► ingest ──► segment ──► extract ──► build-index    │
+ │   (sites, API)      (05)        (04)        (06)          (03)        │
  │                       │           │           │             │         │
  │                       ▼           ▼           ▼             ▼         │
  │                   ┌──────────────────────────────┐   ┌────────────┐   │
@@ -163,7 +163,7 @@ FonteDiarios.listar -> baixar PDF -> sha256 -> texto por página
    -> (OCR se necessário) -> qualidade -> mascarar CPF -> gravar edicoes e paginas
 ```
 
-- **Fonte atrás de um Protocol** (`FonteDiarios`). A primeira implementação é a `QueridoDiario`; o adaptador português (DRE) entra depois sem tocar no resto.
+- **Fonte atrás de um Protocol** (`FonteDiarios`). Cada município escolhe o adaptador; as implementações em uso são `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru) e `Petropolis`, lidas direto dos sites oficiais; o projeto deixou de usar a API do Querido Diário (ADR 0010). O PNCP e o adaptador português (DRE) entram depois sem tocar no resto.
 - **Texto próprio, extraído por página** (PyMuPDF, com ocrmypdf quando o texto nativo é ruim), em vez de só o `txt` da fonte. Citar a página exata exige texto por página, e guardá-lo permite resegmentar sem baixar o PDF de novo. O PDF em si não é persistido. O `txt` da fonte vira linha de base de comparação (ADR 0008).
 - **Mascaramento de CPF antes de qualquer gravação** (ADR 0006).
 - **Estágios versionados** (`versao_ingestao`, `versao_segmentacao`, `versao_extracao`). Mudar uma regra reprocessa só o necessário.
@@ -302,7 +302,7 @@ O template está em `docs/adr/0000-template.md` (contexto, decisão, alternativa
 
 ## 16. Decisões em aberto **[em aberto]**
 
-1. Quais municípios entram (5 a 10, de portes diferentes), conferindo a cobertura no Querido Diário.
+1. Quais municípios entram (5 a 10, de portes diferentes), conferindo a cobertura na fonte de cada um (ADR 0010).
 2. Qual LLM faz a extração na API gratuita e qual modelo local entra na comparação.
 3. Provedor de hospedagem da API (critérios na spec 09: plano gratuito sem cartão se possível, pelo menos 512 MB, build por Dockerfile, deploy hook).
 4. Qual reranker cabe no orçamento de memória.

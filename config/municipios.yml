@@ -1,26 +1,64 @@
-# Municípios da ingestão (spec 05, R05.3).
+# Municípios da ingestão (spec 05, R05.3; fontes e lista no ADR 0010).
 #
-# Campos: id (código IBGE, 7 dígitos), nome, uf, desde (AAAA-MM-DD).
-# Antes de incluir um município, confira a cobertura dele na API do Querido Diário
-# (há edições no período? o PDF tem texto ou é escaneado?). A lista final, de 5 a 10
-# municípios de portes diferentes, é uma decisão em aberto (docs/specs/README.md) e
-# vira ADR.
+# Campos: id (código IBGE, 7 dígitos), nome, uf, desde (AAAA-MM-DD), fonte e url_base
+# (https do site do diário).
+# Fontes: dionet (plataforma DIONET/IONEWS; um adaptador para vários municípios) e
+# petropolis (site do D.O. de Petrópolis).
+# Antes de incluir um município, confira a cobertura (há edições no período? o PDF tem
+# texto ou é escaneado?). A lista final é de 5 a 10 municípios de portes diferentes.
 #
-# Exemplos (descomente depois de conferir a cobertura):
-#
-#   - id: "2704302"
-#     nome: Maceió
-#     uf: AL
-#     desde: 2025-01-01
+# Próximos municípios (descomente quando houver adaptador e cobertura):
 #
 #   - id: "3550308"
 #     nome: São Paulo
 #     uf: SP
-#     desde: 2025-06-01
+#     desde: 2025-11-01
+#     fonte: (falta decidir como ingerir o D.O. em HTML do SEI ePubli)
 #
-#   - id: "2408102"
-#     nome: Natal
-#     uf: RN
-#     desde: 2025-01-01
+#   - id: "3205002"
+#     nome: Serra
+#     uf: ES
+#     desde: 2025-11-01
+#     fonte: dionet (no portal do estado, ioes.dio.es.gov.br; falta suportar ?subtheme=diariodaserra)
 
-municipios: []
+municipios:
+  # Metrópole. Conferido em 2026-11-26: edições diárias com PDF de texto nativo.
+  - id: "3304557"
+    nome: Rio de Janeiro
+    uf: RJ
+    desde: 2025-11-01
+    fonte: dionet
+    url_base: https://doweb.rio.rj.gov.br
+
+  # Grande, interior. Conferido em 2026-11-26: edições diárias, PDF válido.
+  - id: "3549904"
+    nome: São José dos Campos
+    uf: SP
+    desde: 2025-11-01
+    fonte: dionet
+    url_base: https://diariodomunicipio.sjc.sp.gov.br
+
+  # Médio, interior. Conferido em 2026-11-26: uma página por dia, PDF de texto nativo,
+  # suplementos rotulados.
+  - id: "3303906"
+    nome: Petrópolis
+    uf: RJ
+    desde: 2025-11-01
+    fonte: petropolis
+    url_base: https://www.petropolis.rj.gov.br/gap/diario-oficial
+
+  # Médio-pequeno. Conferido em 2026-11-26: edições diárias, PDF válido.
+  - id: "5003207"
+    nome: Corumbá
+    uf: MS
+    desde: 2025-11-01
+    fonte: dionet
+    url_base: https://do.corumba.ms.gov.br
+
+  # Pequeno. Conferido em 2026-11-26: edições diárias com suplementos, PDF válido.
+  - id: "1100114"
+    nome: Jaru
+    uf: RO
+    desde: 2025-11-01
+    fonte: dionet
+    url_base: https://doe.jaru.ro.gov.br

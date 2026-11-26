@@ -34,7 +34,8 @@ class _FonteQuebrada:
 def config(tmp_path: Path) -> Path:
     arquivo = tmp_path / "municipios.yml"
     arquivo.write_text(
-        'municipios:\n  - {id: "2704302", nome: Maceió, uf: AL, desde: 2025-01-01}\n',
+        'municipios:\n  - {id: "2704302", nome: Maceió, uf: AL, desde: 2025-01-01, '
+        "fonte: dionet, url_base: https://x.org}\n",
         encoding="utf-8",
     )
     return arquivo
@@ -58,7 +59,7 @@ def _args(tmp_path: Path, config: Path, *extra: str) -> list[str]:
 def test_r05_10_ingest_sai_com_erro_quando_falhas_passam_de_20_por_cento(
     tmp_path: Path, config: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(cli, "criar_fonte", _FonteQuebrada)
+    monkeypatch.setattr(cli, "criar_fonte", lambda m: _FonteQuebrada())
     resultado = CliRunner().invoke(app, [*_args(tmp_path, config), "--municipio", "2704302"])
     assert resultado.exit_code == 1
     assert "1 falhas" in resultado.output
@@ -79,6 +80,6 @@ def test_r05_10_ingest_rejeita_data_invalida(tmp_path: Path, config: Path) -> No
 def test_r05_10_ingest_aceita_limite_e_reprocessar(
     tmp_path: Path, config: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    monkeypatch.setattr(cli, "criar_fonte", _FonteQuebrada)
+    monkeypatch.setattr(cli, "criar_fonte", lambda m: _FonteQuebrada())
     args = [*_args(tmp_path, config), "--municipio", "2704302", "--limite", "1", "--reprocessar"]
     assert "1 falhas" in CliRunner().invoke(app, args).output

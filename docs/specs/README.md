@@ -34,7 +34,7 @@ Números marcados como **(meta)** são hipóteses de trabalho. Na primeira medi�
 | Spec | Parte | Depende de | Status | Tarefas |
 |------|-------|------------|--------|---------|
 | 00 | Repositório, contrato e dados compartilhados | nada | ✅ pronta | 10/10 feitas |
-| 05 | Ingestão e extração de texto | 00 | 🟨 parcial | 6/12 feitas, 4 parciais |
+| 05 | Ingestão e extração de texto | 00 | 🟨 parcial | 11/17 feitas, 5 aguardando aprovação, 1 parcial |
 | 04 | Segmentação em atos e chunking | 00, 05 | ⬜ não iniciada | 0/9 feitas |
 | 03 | Núcleo de busca e índice | 00, 04 | ⬜ não iniciada | 0/12 feitas |
 | 02 | API | 00, 03 | 🟨 parcial | 1/11 feitas, 2 parciais |
@@ -76,9 +76,8 @@ Se o prazo apertar, corte nesta ordem: fonte portuguesa, comparação com modelo
 
 Estas decisões ficam para o momento da implementação. Cada uma vira um ADR.
 
-1. Quais municípios entram (5 a 10, de portes diferentes). Confira a cobertura de cada um na API do Querido Diário antes de fechar a lista.
-2. Qual LLM faz a extração na API gratuita e qual modelo local entra na comparação.
-3. Provedor de hospedagem da API (critérios na spec 09).
+1. Qual LLM faz a extração na API gratuita e qual modelo local entra na comparação.
+2. Provedor de hospedagem da API (critérios na spec 09).
 4. Qual reranker cabe no orçamento de memória.
 5. Escopo da fonte portuguesa: quais tipos de ato e qual formato de acesso.
 6. Licença dos dados e termos de uso de cada fonte.
