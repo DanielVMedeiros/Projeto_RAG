@@ -1,6 +1,6 @@
 # 01. Front
 
-Status: 🟨 parcial (1/22 feitas, 2 parciais)
+Status: 🟨 parcial (15/22 feitas, 14 aguardando aprovação, 6 parciais)
 Depende de: 00 (contrato e mocks), 02 (API real)
 Bloqueia: 09 (deploy do front)
 
@@ -35,6 +35,7 @@ Fora: contas de usuário, cadastro de alertas por pessoa, internacionalização 
 
 Protótipo de referência das quatro telas e dos tokens: <https://claude.ai/artifact/EPEm9uuGRiv5rNPv49xcY3>. Ele usa dados de exemplo. Nenhum número dele vale como resultado.
 
+- **Fidelidade.** O front segue o layout do protótipo: cabeçalho com status da API, busca em coluna única com o formulário num cartão (campo, chips de tipo, município com chips removíveis, datas, botão do modo avançado), painel "Como esta busca foi feita", cartões de resultado e os estados de espera, vazio e 429. A tela de ato não está no protótipo e usa a mesma linguagem visual.
 - **Tom.** Ferramenta cívica e técnica: fundo neutro frio, um único acento azul, sem gradientes nem ilustrações. A informação técnica (scores, latências, ids) aparece em fonte monoespaçada para separá-la do conteúdo do ato.
 - **Tipografia.** Space Grotesk nos títulos, Inter na interface e no texto, JetBrains Mono nos dados. Só os pesos usados (Inter 400/500/600, Space Grotesk 600/700, Mono 400/500), subconjunto latin, `font-display: swap`.
 - **Tokens.** Variáveis CSS em `frontend/src/estilos/tokens.css`, com um bloco para o tema claro e outro para o escuro (`prefers-color-scheme`). Componentes usam só tokens, nunca hex.
@@ -48,6 +49,14 @@ Protótipo de referência das quatro telas e dos tokens: <https://claude.ai/arti
 | `--accent` / `--accent-soft` | `#2348C9` / `#E7EDFC` | `#8EAEFF` / `#1C2A4A` | links, botão primário / estado ativo |
 | `--mark` | `#FFE38A` | `#6B5410` | destaque do snippet |
 | `--bm25` / `--vetorial` | `#C2560F` / `#2F5FD8` | `#D06A22` / `#6B8FF0` | identidade dos retrievers |
+| `--accent-ink` | `#FFFFFF` | `#0B1018` | texto sobre o acento (botão primário) |
+| `--mark-ink` | `#1A1400` | `#FFF3C4` | texto do destaque do snippet |
+| `--barra` / `--trilho` | `#2F5FD8` / `#E4E8EE` | `#6B8FF0` / `#1F2937` | barras de latência e de métrica / fundo delas |
+| `--aviso` / `--aviso-borda` | `#FFF4E5` / `#F0C48A` | `#2A1E0E` / `#6B4A1E` | erro 429 e notas |
+| `--ok` / `--pendente` | `#0F766E` / `#D97706` | `#2DD4BF` / `#F59E0B` | status da API no cabeçalho |
+| `--foco` | `#5B84FF` | `#5B84FF` | anel de foco (`:focus-visible`) |
+
+O escuro vale com `data-tema="escuro"` no `<html>` ou, sem escolha, por `prefers-color-scheme: dark`. O protótipo abre no tema claro.
 
 - **Cores dos retrievers.** O par laranja e azul passou no validador de paleta (faixa de luminância, separação para daltonismo acima de ΔE 25, contraste de 3:1) nos dois temas. Além da cor, os marcadores diferem na forma (quadrado para BM25, círculo para vetorial) e sempre têm rótulo em texto.
 - **Gráfico da avaliação.** Barras horizontais de uma só cor com bigodes de IC 95%, rótulo de valor direto e escala a partir de zero. Por ser uma série só, não tem legenda. A tabela de ablação serve de versão em texto. Feito em CSS ou SVG à mão, sem biblioteca de gráficos.
@@ -86,7 +95,7 @@ Protótipo de referência das quatro telas e dos tokens: <https://claude.ai/arti
 - R01.11 A tela de alertas deve listar os temas de `GET /alertas/temas`, com o link do canal e os atos recentes.
 - R01.12 A tela de avaliação deve mostrar a tabela de `GET /eval/summary` com intervalos de confiança, um gráfico de barras de recall@10 por configuração e uma nota de metodologia que declare que o golden set é parcialmente sintético.
 - R01.13 O front deve ser operável só por teclado, ter rótulos em todos os controles, mover o foco para a região de resultados após cada busca, ter contraste AA e respeitar `prefers-reduced-motion`. Os testes devem rodar axe.
-- R01.14 O front deve respeitar `prefers-color-scheme` (claro e escuro).
+- R01.14 O front deve respeitar `prefers-color-scheme` (claro e escuro) e permitir fixar o tema claro ou escuro num seletor do cabeçalho, com a escolha guardada no navegador e aplicada antes da primeira pintura. Sem escolha, vale o tema do sistema.
 - R01.15 O bundle inicial deve ter no máximo 200 kB gzip (meta).
 - R01.16 O front deve ler a URL da API de `VITE_API_URL`.
 - R01.17 As rotas `/ato/:id`, `/alertas` e `/avaliacao` devem ser carregadas sob demanda (`React.lazy`) e ficar fora do bundle inicial. O relatório do build deve mostrar isso.
@@ -106,31 +115,35 @@ Protótipo de referência das quatro telas e dos tokens: <https://claude.ai/arti
 - axe sem violações sérias nas quatro telas.
 - `tsc` sem erros e sem `any` explícito.
 
+## Demonstração local
+
+`make web-mock` (ou `npm run dev:mock` em `frontend/`) sobe o front em <http://localhost:5173> com a API simulada pelo MSW, sem backend. Os dados são só os de `contract/exemplos/`: a busca filtra os resultados de exemplo por termo, tipo, município e período, e a tela de ato funciona para os três resultados. Duas consultas especiais mostram os estados: `lento` demora 5 s (servidor acordando) e `erro429` responde limite de taxa.
+
 ## Testes
 
 Vitest para formatadores e leitura e escrita do estado da URL. Testing Library para os componentes de resultado, filtros e estados de erro. MSW para integração. Playwright com um smoke test: buscar, abrir um resultado, abrir o ato, voltar mantendo a busca.
 
 ## Tarefas
 
-- [~] Esqueleto, rotas e cliente gerado do OpenAPI (spec 00: esqueleto Vite e cliente `openapi-fetch` prontos; faltam as rotas das quatro telas)
+- [?] Esqueleto, rotas e cliente gerado do OpenAPI
 - [x] Mocks MSW alimentados por `contract/exemplos/` (spec 00)
-- [ ] Estado da busca na URL (hook `useBuscaUrl`) com testes
-- [ ] Barra de busca, filtros e debounce com cancelamento
-- [ ] Componente de resultado com snippet, chips e campos extraídos
-- [ ] Hook `useBackendWake` e o estado "servidor acordando"
-- [ ] Tela de ato
-- [ ] Modo avançado com debug e posições por retriever
-- [ ] Tela de alertas
-- [ ] Tela de avaliação (tabela e gráfico)
-- [ ] Estados vazio e de erro
-- [ ] Acessibilidade e testes com axe
-- [ ] Tema claro e escuro
-- [ ] Smoke test no Playwright
-- [ ] Medir o bundle e registrar o número
-- [~] Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (spec 00: tokens prontos; falta a regra de lint)
-- [ ] `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
-- [ ] `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
-- [ ] Rotas sob demanda e pré-carregamento por intenção
-- [ ] `staleTime` por endpoint e `keepPreviousData` na busca
-- [ ] View transitions lista para ato, com variante sem movimento
+- [?] Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
+- [~] Barra de busca, filtros e debounce com cancelamento (pronto; o cancelamento vem do `signal` do TanStack Query passado ao `openapi-fetch`, mas falta o teste que o prove)
+- [?] Componente de resultado com snippet, chips e campos extraídos
+- [~] Hook `useBackendWake` e o estado "servidor acordando" (pronto e testado o `GET /health` ao carregar; falta teste do aviso aos 3 s e do erro aos 90 s)
+- [?] Tela de ato
+- [?] Modo avançado com debug e posições por retriever
+- [?] Tela de alertas
+- [?] Tela de avaliação (tabela e gráfico)
+- [?] Estados vazio e de erro
+- [~] Acessibilidade e testes com axe (rótulos, link para pular ao conteúdo, foco nos resultados após buscar e marcadores com texto prontos; falta o axe)
+- [?] Tema claro e escuro
+- [?] Smoke test no Playwright
+- [?] Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
+- [?] Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
+- [?] `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
+- [?] `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
+- [~] Rotas sob demanda e pré-carregamento por intenção (prontos, e o build mostra as rotas fora do bundle inicial; falta teste do pré-carregamento, R01.18)
+- [~] `staleTime` por endpoint e `keepPreviousData` na busca (prontos; falta teste do R01.19)
+- [~] View transitions lista para ato, com variante sem movimento (prontas; falta teste do R01.22)
 - [ ] Medir LCP e CLS com Lighthouse e registrar em `docs/medidas.md`

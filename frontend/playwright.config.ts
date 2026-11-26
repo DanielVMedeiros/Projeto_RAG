@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-// Configuração mínima. O smoke test entra na spec 01.
+// Smoke test da spec 01, contra o front em modo mock (MSW com os exemplos do contrato).
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
@@ -13,9 +13,8 @@ export default defineConfig({
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
   webServer: {
-    command: "npm run dev",
+    command: "npm run dev:mock",
     url: "http://localhost:5173",
     reuseExistingServer: !process.env.CI,
-    env: { VITE_API_MOCK: "true" },
   },
 });

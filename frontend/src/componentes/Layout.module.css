@@ -1,0 +1,168 @@
+.pagina {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.pular {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 10;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.pular:focus {
+  left: 16px;
+}
+
+.cabecalho {
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.cabecalhoConteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 14px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 32px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.logoAcento {
+  stroke: var(--accent);
+}
+
+.logoLupa {
+  fill: var(--surface);
+  stroke: var(--ink);
+}
+
+.logoTinta {
+  stroke: var(--ink);
+}
+
+.marcaNome {
+  font-family: var(--fonte-titulo);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.01em;
+}
+
+.marcaSelo {
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link,
+.linkAtivo {
+  display: inline-block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.linkAtivo {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--surface-2);
+}
+
+.ladoDireito {
+  margin-left: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.pontoOk,
+.pontoPendente,
+.pontoErro {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.pontoOk {
+  background: var(--ok);
+}
+
+.pontoPendente {
+  background: var(--pendente);
+}
+
+.pontoErro {
+  background: var(--bm25);
+}
+
+.conteudo {
+  flex: 1;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 80px;
+}
+
+.conteudo:focus {
+  outline: none;
+}
+
+.esqueleto {
+  min-height: 60vh;
+}
+
+.rodape {
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.rodapeConteudo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}

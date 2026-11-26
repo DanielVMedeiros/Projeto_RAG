@@ -38,7 +38,7 @@ Números marcados como **(meta)** são hipóteses de trabalho. Na primeira medi�
 | 04 | Segmentação em atos e chunking | 00, 05 | ⬜ não iniciada | 0/9 feitas |
 | 03 | Núcleo de busca e índice | 00, 04 | ⬜ não iniciada | 0/12 feitas |
 | 02 | API | 00, 03 | 🟨 parcial | 1/11 feitas, 2 parciais |
-| 01 | Front | 00 (contrato e mocks), 02 (API real) | 🟨 parcial | 1/22 feitas, 2 parciais |
+| 01 | Front | 00 (contrato e mocks), 02 (API real) | 🟨 parcial | 15/22 feitas, 14 aguardando aprovação, 6 parciais |
 | 07 | Avaliação | 03 (mínimo: busca BM25 funcionando) | ⬜ não iniciada | 0/11 feitas |
 | 06 | Extração estruturada | 00, 04 | 🟨 parcial | 0/10 feitas, 1 parcial |
 | 08 | Alertas | 03, 06 | ⬜ não iniciada | 0/10 feitas |

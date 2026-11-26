@@ -18,6 +18,8 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./src/testes/setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
+    // Processa CSS nos testes: a regra de cores (R01.20) lê os CSS Modules como texto.
+    css: { include: /.+/ },
     env: {
       VITE_API_URL: "http://api.teste",
     },

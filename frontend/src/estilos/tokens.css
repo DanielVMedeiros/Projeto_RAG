@@ -1,6 +1,8 @@
-/* Tokens de cor da spec 01. Componentes usam só estas variáveis, nunca hex. */
+/* Tokens da spec 01 (protótipo: claude.ai/artifact/EPEm9uuGRiv5rNPv49xcY3).
+   Componentes usam só estas variáveis, nunca cor literal (R01.20).
+   O claro é o padrão; o escuro vale com data-tema="escuro" ou, sem escolha, pelo sistema. */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --bg: #f6f7f9;
   --surface: #ffffff;
@@ -9,18 +11,56 @@
   --ink: #0e1624;
   --muted: #465263;
   --accent: #2348c9;
+  --accent-ink: #ffffff;
   --accent-soft: #e7edfc;
   --mark: #ffe38a;
+  --mark-ink: #1a1400;
   --bm25: #c2560f;
   --vetorial: #2f5fd8;
+  --barra: #2f5fd8;
+  --trilho: #e4e8ee;
+  --aviso: #fff4e5;
+  --aviso-borda: #f0c48a;
+  --ok: #0f766e;
+  --pendente: #d97706;
+  --foco: #5b84ff;
+  --sombra-controle: 0 1px 2px rgb(0 0 0 / 12%);
 
-  --fonte-titulo: "Space Grotesk", system-ui, sans-serif;
-  --fonte-texto: "Inter", system-ui, sans-serif;
+  --fonte-titulo: "Space Grotesk", Inter, system-ui, sans-serif;
+  --fonte-texto: Inter, system-ui, sans-serif;
   --fonte-mono: "JetBrains Mono", ui-monospace, monospace;
 }
 
+/* Tema escuro: pela escolha da pessoa (data-tema no <html>) ou pelo sistema (R01.14). */
+:root[data-tema="escuro"] {
+  color-scheme: dark;
+
+  --bg: #0b1018;
+  --surface: #121925;
+  --surface-2: #1a2332;
+  --border: #2a3546;
+  --ink: #e8edf4;
+  --muted: #a9b4c4;
+  --accent: #8eaeff;
+  --accent-ink: #0b1018;
+  --accent-soft: #1c2a4a;
+  --mark: #6b5410;
+  --mark-ink: #fff3c4;
+  --bm25: #d06a22;
+  --vetorial: #6b8ff0;
+  --barra: #6b8ff0;
+  --trilho: #1f2937;
+  --aviso: #2a1e0e;
+  --aviso-borda: #6b4a1e;
+  --ok: #2dd4bf;
+  --pendente: #f59e0b;
+  --sombra-controle: 0 1px 2px rgb(0 0 0 / 40%);
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+
     --bg: #0b1018;
     --surface: #121925;
     --surface-2: #1a2332;
@@ -28,9 +68,18 @@
     --ink: #e8edf4;
     --muted: #a9b4c4;
     --accent: #8eaeff;
+    --accent-ink: #0b1018;
     --accent-soft: #1c2a4a;
     --mark: #6b5410;
+    --mark-ink: #fff3c4;
     --bm25: #d06a22;
     --vetorial: #6b8ff0;
+    --barra: #6b8ff0;
+    --trilho: #1f2937;
+    --aviso: #2a1e0e;
+    --aviso-borda: #6b4a1e;
+    --ok: #2dd4bf;
+    --pendente: #f59e0b;
+    --sombra-controle: 0 1px 2px rgb(0 0 0 / 40%);
   }
 }

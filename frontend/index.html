@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>diarios-rag</title>
+    <meta name="description" content="Busca em diários oficiais municipais: licitações, contratos, portarias e decretos." />
+    <script>
+      // Aplica o tema escolhido antes da primeira pintura (R01.14; ver src/tema/tema.ts).
+      try {
+        var t = localStorage.getItem("diarios-rag:tema");
+        if (t === "claro" || t === "escuro") document.documentElement.setAttribute("data-tema", t);
+      } catch (e) {}
+    </script>
+    <title>diarios-rag · busca em diários oficiais</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap&subset=latin"
+    />
   </head>
   <body>
     <div id="root"></div>

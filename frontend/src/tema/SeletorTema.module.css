@@ -1,0 +1,29 @@
+.grupo {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.opcao,
+.opcaoAtiva {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.opcao:hover {
+  color: var(--ink);
+}
+
+.opcaoAtiva {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--sombra-controle);
+}

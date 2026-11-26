@@ -4,7 +4,7 @@ SHELL := /bin/sh
 UV ?= uv
 NPM ?= npm
 
-.PHONY: help setup test test-py test-web lint lint-py lint-web openapi openapi-check \
+.PHONY: help setup test test-py test-web test-e2e web-mock lint lint-py lint-web openapi openapi-check \
         status status-check demo eval eval-mini api web pipeline
 
 help: ## lista os alvos
@@ -53,6 +53,12 @@ api: ## sobe a API local
 
 web: ## sobe o front local contra a API local
 	cd frontend && $(NPM) run dev
+
+web-mock: ## sobe o front local com a API simulada (MSW e exemplos do contrato), sem backend
+	cd frontend && $(NPM) run dev:mock
+
+test-e2e: ## smoke test do front no Playwright, contra o modo mock
+	cd frontend && $(NPM) run test:e2e
 
 demo: ## fatia vertical: 1 município, da ingestão à busca no terminal
 	@echo "make demo: ainda não implementado (marco M1, specs 05, 04, 03)." >&2; exit 1
