@@ -1,0 +1,65 @@
+# Padrões de cabeçalho de ato (spec 04, R04.2 e R04.6).
+#
+# Cada regex casa o INÍCIO da linha já normalizada (maiúsculas, sem acento, "Nº" vira
+# "NO", letras soltas juntadas, "0" colado em letra vira "O"). O primeiro padrão que casa
+# vence, então os mais específicos vêm antes. Marcadores expandidos pelo carregador:
+#   {num}    número do ato, com ou sem "Nº": "NO 12", "N.O 12", "NO: 12", "12"
+#   {sigla}  até duas palavras entre o tipo e o número: "SEGAP", "MUNICIPAL", "DE NOMEACAO"
+# `max_caracteres` (padrão 120) descarta linhas longas: cabeçalho é curto, e linha longa
+# que começa com "EDITAL 3 DE..." costuma ser frase quebrada no meio.
+# Tipo `outro` marca fronteira de ato sem tipo indexável (resolução, lei, edital genérico).
+# Ajustado com edições reais de Rio de Janeiro, São José dos Campos, Corumbá e Jaru.
+
+padroes:
+  # Licitação
+  - tipo: licitacao
+    regex: 'EXTRATO D[OE] TERMO DE RATIFICACAO D[EA] (DISPENSA|INEXIGIBILIDADE)'
+  - tipo: licitacao
+    regex: 'AVISO DE (LICITACAO|PREGAO|ABERTURA|RESULTADO|DISPENSA|CHAMAMENTO|HOMOLOGACAO|ADJUDICACAO|CONTRATACAO DIRETA)'
+  - tipo: licitacao
+    regex: 'EDITAL DE (LICITACAO|PREGAO|CHAMAMENTO)'
+  - tipo: licitacao
+    regex: 'RESULTADO D[EO] (LICITACAO|JULGAMENTO|PREGAO|HABILITACAO)'
+  - tipo: licitacao
+    regex: 'PREGAO (PUBLICO )?(ELETRONICO|PRESENCIAL)( {sigla})?( {num}[\w./-]*)?\s*$'
+  - tipo: licitacao
+    regex: '(EXTRATO D[EO] |TERMO D[EO] |AVISO D[EO] )?(RATIFICACAO D[EA] )?DISPENSA (DE LICITACAO|ELETRONICA)'
+  - tipo: licitacao
+    regex: '(EXTRATO D[EO] |TERMO D[EO] |AVISO D[EO] )?(RATIFICACAO D[EA] )?INEXIGIBILIDADE( DE LICITACAO)?( {num}[\w./-]*)?\s*$'
+  - tipo: licitacao
+    regex: '(TERMO D[EO] |AVISO D[EO] )?(HOMOLOGACAO|ADJUDICACAO)( E (HOMOLOGACAO|ADJUDICACAO))?(\s*$| {num}| D[EO] (PREGAO|LICITACAO|RESULTADO|PROCESSO))'
+  - tipo: licitacao
+    regex: '(CHAMADA PUBLICA|CHAMAMENTO PUBLICO|CONCORRENCIA( PUBLICA| ELETRONICA)?|TOMADA DE PRECOS) {num}'
+
+  # Contrato
+  - tipo: contrato
+    regex: 'EXTRATO( D[OE]S?)?( [A-Z]+){0,3} (CONTRATO|ADITIVO|CONVENIO|TERMO DE FOMENTO|TERMO DE COLABORACAO|ACORDO DE COOPERACAO)'
+  - tipo: contrato
+    regex: '((PRIMEIRO|SEGUNDO|TERCEIRO|QUARTO|QUINTO|SEXTO|\d+O) )?TERMO ADITIVO( A[OS]? CONTRATO)?(\s*$| {num})'
+  - tipo: contrato
+    regex: 'CONTRATO( ADMINISTRATIVO)? {num}'
+
+  # Portaria e decreto
+  - tipo: portaria
+    regex: 'PORTARIA ({sigla})?{num}'
+  - tipo: decreto
+    regex: 'DECRETO ({sigla})?{num}'
+
+  # Fronteiras sem tipo indexável
+  - tipo: outro
+    regex: 'RESOLUCAO ({sigla})?{num}'
+  - tipo: outro
+    regex: 'LEI (COMPLEMENTAR |MUNICIPAL |ORDINARIA )?{num}'
+    max_caracteres: 90
+  - tipo: outro
+    regex: 'INSTRUCAO NORMATIVA ({sigla})?{num}'
+  - tipo: outro
+    regex: 'EDITAL ({sigla})?{num}'
+    max_caracteres: 60
+  - tipo: outro
+    regex: 'ATA DE REGISTRO DE PRECOS'
+  - tipo: outro
+    regex: '(AVISO|TERMO) DE RETIFICACAO'
+  - tipo: outro
+    regex: 'ERRATA\b'
+    max_caracteres: 40

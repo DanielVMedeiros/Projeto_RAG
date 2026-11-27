@@ -81,5 +81,81 @@ def ingest(
         raise typer.Exit(code=1)
 
 
+@app.command()
+def segment(
+    municipio: Annotated[
+        str | None, typer.Option(help="Código IBGE do município (7 dígitos); omitido, todos.")
+    ] = None,
+    desde: Annotated[str | None, typer.Option(help="Só edições a partir desta data.")] = None,
+    reprocessar: Annotated[
+        bool, typer.Option(help="Resegmenta mesmo as edições já em dia.")
+    ] = False,
+    warehouse_path: Annotated[Path, typer.Option("--warehouse", envvar="WAREHOUSE_PATH")] = Path(
+        "data/warehouse.sqlite"
+    ),
+) -> None:
+    """Segmenta em atos as edições pendentes do warehouse (spec 04, R04.11)."""
+    from diarios_pipeline.segmentacao.executar import segmentar_pendentes
+
+    inicio = _data(desde) if desde else None
+    if not warehouse_path.exists():
+        raise typer.BadParameter(
+            f"warehouse não encontrado: {warehouse_path}", param_hint="--warehouse"
+        )
+    conexao = warehouse.abrir(warehouse_path)
+    try:
+        relatorio = segmentar_pendentes(
+            conexao, municipio_id=municipio, desde=inicio, reprocessar=reprocessar
+        )
+    finally:
+        conexao.close()
+    tipos = ", ".join(f"{n} {t}" for t, n in relatorio.por_tipo.most_common())
+    typer.echo(
+        f"{relatorio.edicoes} edições segmentadas, {relatorio.atos} atos"
+        f"{f' ({tipos})' if tipos else ''}, {relatorio.falhas} falhas"
+    )
+    if relatorio.falhas:
+        raise typer.Exit(code=1)
+
+
+@app.command()
+def index(
+    warehouse_path: Annotated[Path, typer.Option("--warehouse", envvar="WAREHOUSE_PATH")] = Path(
+        "data/warehouse.sqlite"
+    ),
+    destino: Annotated[Path, typer.Option(envvar="INDEX_PATH")] = Path("data/index.sqlite"),
+    estrategia: Annotated[
+        str, typer.Option(help="por_ato (padrão) ou janela_fixa (só para a ablação).")
+    ] = "por_ato",
+) -> None:
+    """Constrói o index.sqlite a partir do warehouse (spec 03, R03.2)."""
+    from diarios_core.busca.embedder import embedder_do_ambiente
+    from diarios_pipeline.indice.construir import ConfigIndice, construir_indice
+
+    if estrategia not in ("por_ato", "janela_fixa"):
+        raise typer.BadParameter("use por_ato ou janela_fixa", param_hint="--estrategia")
+    if not warehouse_path.exists():
+        raise typer.BadParameter(
+            f"warehouse não encontrado: {warehouse_path}", param_hint="--warehouse"
+        )
+    embedder = embedder_do_ambiente()
+    relatorio = construir_indice(
+        warehouse_path,
+        destino,
+        embedder,
+        ConfigIndice(estrategia="por_ato" if estrategia == "por_ato" else "janela_fixa"),
+    )
+    typer.echo(
+        f"{relatorio.n_atos} atos, {relatorio.n_chunks} chunks de {relatorio.n_edicoes} edições "
+        f"({relatorio.edicoes_baixa_qualidade} edições abaixo do limiar de qualidade) "
+        f"com {embedder.nome}"
+    )
+    typer.echo(f"{destino}: {relatorio.tamanho_bytes / 1024 / 1024:.2f} MB")
+    for tabela, tamanho in list(relatorio.tamanho_por_tabela.items())[:8]:
+        typer.echo(f"  {tabela:<28} {tamanho / 1024:>10.1f} KB")
+    if not relatorio.dentro_da_meta:
+        typer.echo("acima da meta de 150 MB (R03.16): registre um ADR", err=True)
+
+
 if __name__ == "__main__":
     app()

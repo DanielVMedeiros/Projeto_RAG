@@ -14,6 +14,7 @@ dependencies = [
 
 [project.scripts]
 pipeline = "diarios_pipeline.cli:app"
+diarios = "diarios_pipeline.cli_busca:app"
 
 [tool.uv.sources]
 diarios-core = { workspace = true }

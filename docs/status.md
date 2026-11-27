@@ -4,7 +4,7 @@ Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não
 
 Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
 
-**Geral:** `██████░░░░░░░░░░░░░░` 37/124 tarefas feitas, 37 aprovadas.
+**Geral:** `████████░░░░░░░░░░░░` 50/124 tarefas feitas, 37 aprovadas.
 
 ## Specs, na ordem de construção
 
@@ -12,8 +12,8 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 |------|-------|--------|-----------|---------|
 | [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | ✅ pronta | `██████████` | 10/10 feitas |
 | [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `██████░░░░` | 11/17 feitas, 1 parcial |
-| [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | ⬜ não iniciada | `░░░░░░░░░░` | 0/9 feitas |
-| [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
+| [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | 🟨 parcial | `███████░░░` | 6/9 feitas, 6 aguardando aprovação, 2 parciais |
+| [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | 🟨 parcial | `██████░░░░` | 7/12 feitas, 7 aguardando aprovação, 4 parciais |
 | [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 2 parciais |
 | [01](specs/01-front.md) | Front | 🟨 parcial | `███████░░░` | 15/22 feitas, 6 parciais |
 | [07](specs/07-avaliacao.md) | Avaliação | ⬜ não iniciada | `░░░░░░░░░░` | 0/11 feitas |
@@ -23,16 +23,38 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 
 ## Marcos
 
-- **M1. Fatia vertical:** 00 ✅ 05 🟨 04 ⬜ 03 ⬜ 02 🟨 01 🟨
+- **M1. Fatia vertical:** 00 ✅ 05 🟨 04 🟨 03 🟨 02 🟨 01 🟨
 - **M2. Linha de base:** 07 ⬜
-- **M3. Qualidade:** 04 ⬜ 06 🟨 03 ⬜ 07 ⬜
+- **M3. Qualidade:** 04 🟨 06 🟨 03 🟨 07 ⬜
 - **M4. Produto:** 08 ⬜ 09 🟨
 
 ## Em aberto agora
 
-### 🟨 Parcial (11)
+### 👀 Aguardando aprovação (13)
+
+- **04** Normalização de linha e remoção de cabeçalhos e rodapés repetidos
+- **04** Carregador de `padroes.yml` e testes em tabela
+- **04** Segmentador por cabeçalho com classificação de tipo (com gravação no warehouse e `pipeline segment`)
+- **04** Fallback por parágrafo
+- **04** Chunking por ato com divisão por seção e contagem de tokens (contador aproximado até a spec 03 escolher o modelo)
+- **04** Estratégia `janela_fixa` e mapeamento para ato
+- **03** `normalizar_para_busca` com stopwords e testes de simetria
+- **03** Esquema do índice e `construir_indice` com relatório de tamanho
+- **03** BM25 via FTS5 com sanitização
+- **03** RRF, deduplicação por ato e determinismo
+- **03** Snippet em Python
+- **03** Hidratação e latência por estágio
+- **03** CLI `diarios search` (e `pipeline index`)
+
+### 🟨 Parcial (17)
 
 - **05** Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
+- **04** Anotar a amostra e escrever `make eval-segmentacao` (`make eval-segmentacao` e o exportador de rascunhos prontos e testados; falta anotar à mão as 30 edições)
+- **04** Fixtures de regressão (os casos reais que causaram erro, como citação repetida em Corumbá e frase "Decreto nº..." em Jaru, têm teste com as linhas reais; faltam os arquivos de edição em `tests/fixtures/edicoes/`, que vêm da anotação)
+- **03** `Embedder` ONNX com prefixos, pooling e quantização (código e teste de integração prontos; falta baixar o modelo e rodar o teste)
+- **03** Vetorial via sqlite-vec com filtros (e medição das duas estratégias) (as duas estratégias prontas e concordando nos testes; falta medir latência com o modelo real e índice de tamanho real)
+- **03** Rerank ONNX opcional (código pronto e testado com reranker falso; falta escolher e baixar o cross-encoder, ADR 0004)
+- **03** Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas (suíte pronta sobre índice gerado no teste; o arquivo com o modelo real fica para a spec 07)
 - **02** App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
 - **02** Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
 - **01** Barra de busca, filtros e debounce com cancelamento (pronto; o cancelamento vem do `signal` do TanStack Query passado ao `openapi-fetch`, mas falta o teste que o prove)
@@ -86,34 +108,34 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>⬜ <b>04. Segmentação em atos e chunking</b>: 0/9 feitas</summary>
+<summary>🟨 <b>04. Segmentação em atos e chunking</b>: 6/9 feitas, 6 aguardando aprovação, 2 parciais</summary>
 
-- ⬜ Normalização de linha e remoção de cabeçalhos e rodapés repetidos
-- ⬜ Carregador de `padroes.yml` e testes em tabela
-- ⬜ Segmentador por cabeçalho com classificação de tipo
-- ⬜ Fallback por parágrafo
-- ⬜ Chunking por ato com divisão por seção e contagem de tokens
-- ⬜ Estratégia `janela_fixa` e mapeamento para ato
-- ⬜ Anotar a amostra e escrever `make eval-segmentacao`
-- ⬜ Fixtures de regressão
+- 👀 Normalização de linha e remoção de cabeçalhos e rodapés repetidos
+- 👀 Carregador de `padroes.yml` e testes em tabela
+- 👀 Segmentador por cabeçalho com classificação de tipo (com gravação no warehouse e `pipeline segment`)
+- 👀 Fallback por parágrafo
+- 👀 Chunking por ato com divisão por seção e contagem de tokens (contador aproximado até a spec 03 escolher o modelo)
+- 👀 Estratégia `janela_fixa` e mapeamento para ato
+- 🟨 Anotar a amostra e escrever `make eval-segmentacao` (`make eval-segmentacao` e o exportador de rascunhos prontos e testados; falta anotar à mão as 30 edições)
+- 🟨 Fixtures de regressão (os casos reais que causaram erro, como citação repetida em Corumbá e frase "Decreto nº..." em Jaru, têm teste com as linhas reais; faltam os arquivos de edição em `tests/fixtures/edicoes/`, que vêm da anotação)
 - ⬜ ADR 0002 (chunking por ato) com a tabela de resultados
 
 </details>
 
 <details>
-<summary>⬜ <b>03. Núcleo de busca e índice</b>: 0/12 feitas</summary>
+<summary>🟨 <b>03. Núcleo de busca e índice</b>: 7/12 feitas, 7 aguardando aprovação, 4 parciais</summary>
 
-- ⬜ `normalizar_para_busca` com stopwords e testes de simetria
-- ⬜ Esquema do índice e `construir_indice` com relatório de tamanho
-- ⬜ `Embedder` ONNX com prefixos, pooling e quantização
-- ⬜ BM25 via FTS5 com sanitização
-- ⬜ Vetorial via sqlite-vec com filtros (e medição das duas estratégias)
-- ⬜ RRF, deduplicação por ato e determinismo
-- ⬜ Snippet em Python
-- ⬜ Rerank ONNX opcional
-- ⬜ Hidratação e latência por estágio
-- ⬜ CLI `diarios search`
-- ⬜ Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas
+- 👀 `normalizar_para_busca` com stopwords e testes de simetria
+- 👀 Esquema do índice e `construir_indice` com relatório de tamanho
+- 🟨 `Embedder` ONNX com prefixos, pooling e quantização (código e teste de integração prontos; falta baixar o modelo e rodar o teste)
+- 👀 BM25 via FTS5 com sanitização
+- 🟨 Vetorial via sqlite-vec com filtros (e medição das duas estratégias) (as duas estratégias prontas e concordando nos testes; falta medir latência com o modelo real e índice de tamanho real)
+- 👀 RRF, deduplicação por ato e determinismo
+- 👀 Snippet em Python
+- 🟨 Rerank ONNX opcional (código pronto e testado com reranker falso; falta escolher e baixar o cross-encoder, ADR 0004)
+- 👀 Hidratação e latência por estágio
+- 👀 CLI `diarios search` (e `pipeline index`)
+- 🟨 Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas (suíte pronta sobre índice gerado no teste; o arquivo com o modelo real fica para a spec 07)
 - ⬜ ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial)
 
 </details>

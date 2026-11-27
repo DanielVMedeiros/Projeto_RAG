@@ -3,10 +3,11 @@ name = "diarios-eval"
 version = "0.0.0"
 description = "Golden set, métricas, ablação e relatórios."
 requires-python = ">=3.12,<3.13"
-dependencies = ["diarios-core"]
+dependencies = ["diarios-core", "diarios-pipeline", "pydantic>=2", "typer>=0.15"]
 
 [tool.uv.sources]
 diarios-core = { workspace = true }
+diarios-pipeline = { workspace = true }
 
 [build-system]
 requires = ["uv_build>=0.9,<0.14"]

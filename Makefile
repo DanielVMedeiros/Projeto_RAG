@@ -5,7 +5,7 @@ UV ?= uv
 NPM ?= npm
 
 .PHONY: help setup test test-py test-web test-e2e web-mock lint lint-py lint-web openapi openapi-check \
-        status status-check demo eval eval-mini api web pipeline
+        status status-check demo eval eval-segmentacao eval-mini api web pipeline
 
 help: ## lista os alvos
 	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-14s %s\n", $$1, $$2}'
@@ -65,6 +65,9 @@ demo: ## fatia vertical: 1 município, da ingestão à busca no terminal
 
 eval: ## avaliação completa sobre o índice local
 	@echo "make eval: ainda não implementado (spec 07)." >&2; exit 1
+
+eval-segmentacao: ## F1 de fronteiras e acurácia de tipo da segmentação contra a amostra anotada (R04.12)
+	$(UV) run python -m diarios_eval.segmentacao avaliar --saida data/eval/resultados/segmentacao.json
 
 eval-mini: ## avaliação reduzida (usada no CI)
 	@echo "make eval-mini: ainda não implementado (spec 07)." >&2; exit 1
