@@ -1,6 +1,6 @@
 # 01. Front
 
-Status: 🟨 parcial (15/22 feitas, 14 aguardando aprovação, 6 parciais)
+Status: 🟨 parcial (15/22 feitas, 6 parciais)
 Depende de: 00 (contrato e mocks), 02 (API real)
 Bloqueia: 09 (deploy do front)
 
@@ -125,24 +125,24 @@ Vitest para formatadores e leitura e escrita do estado da URL. Testing Library p
 
 ## Tarefas
 
-- [?] Esqueleto, rotas e cliente gerado do OpenAPI
+- [x] Esqueleto, rotas e cliente gerado do OpenAPI
 - [x] Mocks MSW alimentados por `contract/exemplos/` (spec 00)
-- [?] Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
+- [x] Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
 - [~] Barra de busca, filtros e debounce com cancelamento (pronto; o cancelamento vem do `signal` do TanStack Query passado ao `openapi-fetch`, mas falta o teste que o prove)
-- [?] Componente de resultado com snippet, chips e campos extraídos
+- [x] Componente de resultado com snippet, chips e campos extraídos
 - [~] Hook `useBackendWake` e o estado "servidor acordando" (pronto e testado o `GET /health` ao carregar; falta teste do aviso aos 3 s e do erro aos 90 s)
-- [?] Tela de ato
-- [?] Modo avançado com debug e posições por retriever
-- [?] Tela de alertas
-- [?] Tela de avaliação (tabela e gráfico)
-- [?] Estados vazio e de erro
+- [x] Tela de ato
+- [x] Modo avançado com debug e posições por retriever
+- [x] Tela de alertas
+- [x] Tela de avaliação (tabela e gráfico)
+- [x] Estados vazio e de erro
 - [~] Acessibilidade e testes com axe (rótulos, link para pular ao conteúdo, foco nos resultados após buscar e marcadores com texto prontos; falta o axe)
-- [?] Tema claro e escuro
-- [?] Smoke test no Playwright
-- [?] Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
-- [?] Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
-- [?] `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
-- [?] `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
+- [x] Tema claro e escuro
+- [x] Smoke test no Playwright
+- [x] Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
+- [x] Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
+- [x] `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
+- [x] `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
 - [~] Rotas sob demanda e pré-carregamento por intenção (prontos, e o build mostra as rotas fora do bundle inicial; falta teste do pré-carregamento, R01.18)
 - [~] `staleTime` por endpoint e `keepPreviousData` na busca (prontos; falta teste do R01.19)
 - [~] View transitions lista para ato, com variante sem movimento (prontas; falta teste do R01.22)

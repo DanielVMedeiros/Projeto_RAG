@@ -4,18 +4,18 @@ Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não
 
 Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
 
-**Geral:** `██████░░░░░░░░░░░░░░` 37/124 tarefas feitas, 18 aprovadas.
+**Geral:** `██████░░░░░░░░░░░░░░` 37/124 tarefas feitas, 37 aprovadas.
 
 ## Specs, na ordem de construção
 
 | Spec | Parte | Status | Progresso | Detalhe |
 |------|-------|--------|-----------|---------|
 | [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | ✅ pronta | `██████████` | 10/10 feitas |
-| [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `██████░░░░` | 11/17 feitas, 5 aguardando aprovação, 1 parcial |
+| [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `██████░░░░` | 11/17 feitas, 1 parcial |
 | [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | ⬜ não iniciada | `░░░░░░░░░░` | 0/9 feitas |
 | [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | ⬜ não iniciada | `░░░░░░░░░░` | 0/12 feitas |
 | [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 2 parciais |
-| [01](specs/01-front.md) | Front | 🟨 parcial | `███████░░░` | 15/22 feitas, 14 aguardando aprovação, 6 parciais |
+| [01](specs/01-front.md) | Front | 🟨 parcial | `███████░░░` | 15/22 feitas, 6 parciais |
 | [07](specs/07-avaliacao.md) | Avaliação | ⬜ não iniciada | `░░░░░░░░░░` | 0/11 feitas |
 | [06](specs/06-extracao-estruturada.md) | Extração estruturada | 🟨 parcial | `░░░░░░░░░░` | 0/10 feitas, 1 parcial |
 | [08](specs/08-alertas.md) | Alertas | ⬜ não iniciada | `░░░░░░░░░░` | 0/10 feitas |
@@ -29,28 +29,6 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 - **M4. Produto:** 08 ⬜ 09 🟨
 
 ## Em aberto agora
-
-### 👀 Aguardando aprovação (19)
-
-- **05** Protocol `FonteDiarios` e seleção do adaptador por município
-- **05** `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
-- **05** Download com hash e idempotência
-- **05** Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
-- **05** Adaptador do diário de Petrópolis
-- **01** Esqueleto, rotas e cliente gerado do OpenAPI
-- **01** Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
-- **01** Componente de resultado com snippet, chips e campos extraídos
-- **01** Tela de ato
-- **01** Modo avançado com debug e posições por retriever
-- **01** Tela de alertas
-- **01** Tela de avaliação (tabela e gráfico)
-- **01** Estados vazio e de erro
-- **01** Tema claro e escuro
-- **01** Smoke test no Playwright
-- **01** Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
-- **01** Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
-- **01** `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
-- **01** `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
 
 ### 🟨 Parcial (11)
 
@@ -85,20 +63,20 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>🟨 <b>05. Ingestão e extração de texto</b>: 11/17 feitas, 5 aguardando aprovação, 1 parcial</summary>
+<summary>🟨 <b>05. Ingestão e extração de texto</b>: 11/17 feitas, 1 parcial</summary>
 
-- 👀 Protocol `FonteDiarios` e seleção do adaptador por município
-- 👀 `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
-- 👀 Download com hash e idempotência
+- ✅ Protocol `FonteDiarios` e seleção do adaptador por município
+- ✅ `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
+- ✅ Download com hash e idempotência
 - ✅ Extração nativa com ordenação por colunas
 - 🟨 Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - ✅ Vocabulário e métrica de qualidade
 - ✅ Mascaramento de CPF e testes
 - ✅ Gravação em `edicoes` e `paginas`
 - ✅ CLI `pipeline ingest` com logs JSON
-- 👀 Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
+- ✅ Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
 - ⬜ Adaptador do diário de São Paulo (falta decidir como ingerir o D.O. em HTML do SEI ePubli, sem PDF por edição)
-- 👀 Adaptador do diário de Petrópolis
+- ✅ Adaptador do diário de Petrópolis
 - ⬜ (Opcional) Serra (ES) na DIONET do portal do estado, com suporte a `?subtheme=`
 - ⬜ Decidir como as contratações do PNCP entram no warehouse e escrever o adaptador (R05.16)
 - ⬜ Comparação com o `txt` da fonte e ADR 0008 (falta decidir a linha de base para fontes sem `txt`; incluir o caso do suplemento do Rio de 1.050 páginas de placas e autos de infração, com texto nativo correto e `qualidade_texto` 0,56)
@@ -158,26 +136,26 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>🟨 <b>01. Front</b>: 15/22 feitas, 14 aguardando aprovação, 6 parciais</summary>
+<summary>🟨 <b>01. Front</b>: 15/22 feitas, 6 parciais</summary>
 
-- 👀 Esqueleto, rotas e cliente gerado do OpenAPI
+- ✅ Esqueleto, rotas e cliente gerado do OpenAPI
 - ✅ Mocks MSW alimentados por `contract/exemplos/` (spec 00)
-- 👀 Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
+- ✅ Estado da busca na URL (`lerEstado` e `escreverEstado` em `busca/estadoUrl.ts`, usados pelo `UrlBuscaProvider`) com testes
 - 🟨 Barra de busca, filtros e debounce com cancelamento (pronto; o cancelamento vem do `signal` do TanStack Query passado ao `openapi-fetch`, mas falta o teste que o prove)
-- 👀 Componente de resultado com snippet, chips e campos extraídos
+- ✅ Componente de resultado com snippet, chips e campos extraídos
 - 🟨 Hook `useBackendWake` e o estado "servidor acordando" (pronto e testado o `GET /health` ao carregar; falta teste do aviso aos 3 s e do erro aos 90 s)
-- 👀 Tela de ato
-- 👀 Modo avançado com debug e posições por retriever
-- 👀 Tela de alertas
-- 👀 Tela de avaliação (tabela e gráfico)
-- 👀 Estados vazio e de erro
+- ✅ Tela de ato
+- ✅ Modo avançado com debug e posições por retriever
+- ✅ Tela de alertas
+- ✅ Tela de avaliação (tabela e gráfico)
+- ✅ Estados vazio e de erro
 - 🟨 Acessibilidade e testes com axe (rótulos, link para pular ao conteúdo, foco nos resultados após buscar e marcadores com texto prontos; falta o axe)
-- 👀 Tema claro e escuro
-- 👀 Smoke test no Playwright
-- 👀 Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
-- 👀 Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
-- 👀 `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
-- 👀 `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
+- ✅ Tema claro e escuro
+- ✅ Smoke test no Playwright
+- ✅ Medir o bundle e registrar o número (107 kB gzip, em `docs/medidas.md`)
+- ✅ Tokens em `tokens.css` (claro e escuro) e regra de lint contra cor literal (teste `estilos/cores.test.ts`)
+- ✅ `BuscaProvider` com interface `{ estado, acoes, meta }` e provider em memória para testes
+- ✅ `Resultado` composto e `CamposLicitacao` / `CamposContrato` com `switch` exaustivo
 - 🟨 Rotas sob demanda e pré-carregamento por intenção (prontos, e o build mostra as rotas fora do bundle inicial; falta teste do pré-carregamento, R01.18)
 - 🟨 `staleTime` por endpoint e `keepPreviousData` na busca (prontos; falta teste do R01.19)
 - 🟨 View transitions lista para ato, com variante sem movimento (prontas; falta teste do R01.22)

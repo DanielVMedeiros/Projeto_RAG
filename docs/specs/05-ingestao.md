@@ -1,6 +1,6 @@
 # 05. Ingestão e extração de texto
 
-Status: 🟨 parcial (11/17 feitas, 5 aguardando aprovação, 1 parcial)
+Status: 🟨 parcial (11/17 feitas, 1 parcial)
 Depende de: 00
 Bloqueia: 04, 06
 
@@ -74,18 +74,18 @@ Unitários: mascaramento, agrupamento de colunas, cálculo de qualidade. Fixture
 
 ## Tarefas
 
-- [?] Protocol `FonteDiarios` e seleção do adaptador por município
-- [?] `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
-- [?] Download com hash e idempotência
+- [x] Protocol `FonteDiarios` e seleção do adaptador por município
+- [x] `config/municipios.yml` e carregador (Rio de Janeiro, São José dos Campos, Petrópolis, Corumbá e Jaru configurados e conferidos com ingestão real)
+- [x] Download com hash e idempotência
 - [x] Extração nativa com ordenação por colunas
 - [~] Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - [x] Vocabulário e métrica de qualidade
 - [x] Mascaramento de CPF e testes
 - [x] Gravação em `edicoes` e `paginas`
 - [x] CLI `pipeline ingest` com logs JSON
-- [?] Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
+- [x] Cliente HTTP comum e adaptador `Dionet` (Rio de Janeiro, São José dos Campos, Corumbá e Jaru), com ADR 0010
 - [ ] Adaptador do diário de São Paulo (falta decidir como ingerir o D.O. em HTML do SEI ePubli, sem PDF por edição)
-- [?] Adaptador do diário de Petrópolis
+- [x] Adaptador do diário de Petrópolis
 - [ ] (Opcional) Serra (ES) na DIONET do portal do estado, com suporte a `?subtheme=`
 - [ ] Decidir como as contratações do PNCP entram no warehouse e escrever o adaptador (R05.16)
 - [ ] Comparação com o `txt` da fonte e ADR 0008 (falta decidir a linha de base para fontes sem `txt`; incluir o caso do suplemento do Rio de 1.050 páginas de placas e autos de infração, com texto nativo correto e `qualidade_texto` 0,56)
