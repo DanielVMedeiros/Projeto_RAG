@@ -36,6 +36,7 @@ class RerankerOnnx:
         self._tokenizer.enable_truncation(max_tokens)
         self._tokenizer.enable_padding()
         opcoes = ort.SessionOptions()
+        opcoes.enable_cpu_mem_arena = False  # ver EmbedderOnnx
         opcoes.intra_op_num_threads = threads or min(4, os.cpu_count() or 1)
         self._sessao = ort.InferenceSession(
             str(self._diretorio / arquivo_modelo), opcoes, providers=["CPUExecutionProvider"]

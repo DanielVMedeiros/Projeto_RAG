@@ -19,6 +19,7 @@ from typing import Protocol
 import numpy as np
 import numpy.typing as npt
 
+from diarios_core.busca.tokenizacao import carregar_tokenizador
 from diarios_core.texto import tokens_busca
 
 Vetores = npt.NDArray[np.float32]
@@ -90,7 +91,9 @@ class EmbedderHash:
 class EmbedderOnnx:
     """multilingual-e5 em ONNX Runtime (R03.4).
 
-    `diretorio` tem `tokenizer.json` e o modelo ONNX quantizado (`arquivo_modelo`).
+    `diretorio` tem o modelo ONNX quantizado (`arquivo_modelo`) e o vocabulário, de
+    preferência `sentencepiece.bpe.model` (ver `tokenizacao`). A arena de memória do ONNX
+    Runtime fica desligada: com ela, um lote de 512 tokens retém cerca de 200 MB a mais.
     """
 
     def __init__(
@@ -103,16 +106,14 @@ class EmbedderOnnx:
         threads: int | None = None,
     ) -> None:
         import onnxruntime as ort
-        from tokenizers import Tokenizer
 
         self._diretorio = Path(diretorio)
         caminho_modelo = self._diretorio / arquivo_modelo
         if not caminho_modelo.exists():
             raise FileNotFoundError(f"modelo ONNX não encontrado: {caminho_modelo}")
-        self._tokenizer = Tokenizer.from_file(str(self._diretorio / "tokenizer.json"))
-        self._tokenizer.enable_truncation(MAX_TOKENS_MODELO)
-        self._tokenizer.enable_padding()
+        self._tokenizador = carregar_tokenizador(self._diretorio, MAX_TOKENS_MODELO)
         opcoes = ort.SessionOptions()
+        opcoes.enable_cpu_mem_arena = False
         opcoes.intra_op_num_threads = threads or min(4, os.cpu_count() or 1)
         self._sessao = ort.InferenceSession(
             str(caminho_modelo), opcoes, providers=["CPUExecutionProvider"]
@@ -143,9 +144,7 @@ class EmbedderOnnx:
     def _embed(self, textos: Sequence[str]) -> Vetores:
         partes: list[Vetores] = []
         for k in range(0, len(textos), self._lote):
-            codificados = self._tokenizer.encode_batch(list(textos[k : k + self._lote]))
-            ids = np.array([c.ids for c in codificados], dtype=np.int64)
-            mascara = np.array([c.attention_mask for c in codificados], dtype=np.int64)
+            ids, mascara = self._tokenizador.codificar(textos[k : k + self._lote])
             entradas = {"input_ids": ids, "attention_mask": mascara}
             if "token_type_ids" in self._entradas:
                 entradas["token_type_ids"] = np.zeros_like(ids)
@@ -169,7 +168,7 @@ class EmbedderOnnx:
     def contar_tokens(self, texto: str) -> int:
         """Tokens do modelo, sem os especiais. A truncagem em 512 não atrapalha: o chunking
         só precisa saber se o trecho passa de 400."""
-        return len(self._tokenizer.encode(texto, add_special_tokens=False).ids)
+        return self._tokenizador.contar(texto)
 
 
 def embedder_do_ambiente() -> Embedder:

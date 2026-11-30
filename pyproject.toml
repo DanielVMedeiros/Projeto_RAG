@@ -24,6 +24,8 @@ dev = [
     "pytest>=8.3",
     "httpx>=0.28",
     "types-pyyaml>=6.0.12.20261122",
+    "psutil>=6",
+    "types-psutil>=7.2.2.20261122",
 ]
 
 [tool.ruff]
@@ -48,7 +50,7 @@ mypy_path = ["backend/core", "backend/api", "backend/pipeline", "backend/eval", 
 
 # Bibliotecas sem tipos publicados (spec 03).
 [[tool.mypy.overrides]]
-module = ["Stemmer", "sqlite_vec", "onnxruntime"]
+module = ["Stemmer", "sqlite_vec", "onnxruntime", "sentencepiece"]
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]

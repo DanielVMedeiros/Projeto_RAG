@@ -499,7 +499,8 @@
               "consulta_invalida",
               "limite_de_taxa",
               "indice_indisponivel",
-              "nao_encontrado"
+              "nao_encontrado",
+              "erro_interno"
             ],
             "title": "Codigo",
             "type": "string"
@@ -1062,6 +1063,7 @@
             "required": true,
             "schema": {
               "description": "Identificador do ato.",
+              "maxLength": 200,
               "title": "Ato Id",
               "type": "string"
             }
@@ -1130,7 +1132,7 @@
             },
             "description": "Successful Response"
           },
-          "503": {
+          "404": {
             "content": {
               "application/json": {
                 "schema": {
@@ -1138,7 +1140,7 @@
                 }
               }
             },
-            "description": "Índice indisponível ou carregando."
+            "description": "Recurso não encontrado."
           }
         },
         "summary": "Resumo da avaliação",
@@ -1166,11 +1168,11 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErroAPI"
+                  "$ref": "#/components/schemas/Saude"
                 }
               }
             },
-            "description": "Índice indisponível ou carregando."
+            "description": "Carregando (`status=\"iniciando\"`). Antes de ler o índice, ou se a carga falhar, o corpo é um `ErroAPI` com `indice_indisponivel`."
           }
         },
         "summary": "Saúde da API",

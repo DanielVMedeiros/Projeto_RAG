@@ -1,6 +1,6 @@
 # 03. Núcleo de busca e índice
 
-Status: 🟨 parcial (7/12 feitas, 7 aguardando aprovação, 4 parciais)
+Status: 🟨 parcial (9/12 feitas, 9 aguardando aprovação, 3 parciais)
 Depende de: 00, 04
 Bloqueia: 02, 07, 08
 
@@ -59,6 +59,8 @@ Confira na versão fixada de sqlite-vec se `distance_metric=cosine` e colunas de
 - **Onde cada peça mora.** No core: `normalizar_para_busca` (`diarios_core/texto/`), o esquema, o `Embedder`, o buscador, o snippet e o rerank (`diarios_core/busca/`), que a API usa. Na pipeline: `construir_indice` (`diarios_pipeline/indice/`), que precisa do chunking da spec 04, e os comandos `pipeline index` e `diarios search`. O contexto do chunk (R04.8) mora no core, porque o rerank também o usa.
 - **sqlite-vec 0.1.9** (conferido em 2026-11-27): tem `distance_metric=cosine` e colunas de metadados com `=`, `IN`, `OR` e intervalo, então os filtros cabem no `vec0` (estratégia `metadados`, padrão). O `vec0` não aceita outro `ORDER BY` além da própria distância, por isso o buscador pede os vizinhos numa consulta e o ato de cada chunk em outra. A estratégia `sobrebusca` também está implementada; as duas devolvem o mesmo resultado nos testes, e a medição de latência fica para o ADR 0009, com o modelo real e um índice de tamanho real.
 - **Radical estável e acento restaurado (R03.1).** Para a função ser idempotente, o Snowball é aplicado até o radical parar de mudar, o que encurta alguns termos ("aquisição" vira "aqu"); como a mesma função roda dos dois lados, a busca continua simétrica. O Snowball só reconhece "-ção" e "-são" com acento: em palavra sem acento nenhum ("licitacao", comum na consulta e no OCR), o sufixo ganha o acento antes do radical, e "licitacao", "licitação" e "licitacoes" chegam todos a `licit`. Radical que coincide com stopword ("seria" vira "ser") sai.
+- **Modelo e tokenização (ADR 0003).** O modelo é o `multilingual-e5-small` em ONNX int8 (118 MB, 384 dimensões), em `data/modelos/e5-small/`. O vocabulário vem do `sentencepiece.bpe.model` pela biblioteca `sentencepiece`, e não do `tokenizer.json`: os ids são os mesmos (há teste de integração), mas a biblioteca `tokenizers` gastava cerca de 250 MB de RAM só com o vocabulário. Com isso e a arena do ONNX Runtime desligada, o processo com o modelo carregado caiu de 446 MB para 233 MB.
+- **Filtro do vetorial (ADR 0009).** Medido num índice sintético de 80 mil chunks: a estratégia `metadados` é mais rápida em todos os cenários e devolve todos os vizinhos; a `sobrebusca` com fator 5 devolve 11% deles quando o município tem 2% dos chunks. Fica `metadados` como padrão (`make eval-filtro-vetorial`).
 - **`EmbedderHash` para testes.** Os testes unitários não carregam modelo. O `EmbedderHash` espalha os tokens normalizados em 384 dimensões por hash: é determinístico, não é semântico (o vetorial com ele se comporta como um BM25 sem pesos) e serve também para rodar a fatia vertical antes do download do modelo. O nome do modelo vai para o `meta` do índice, e o buscador recusa um índice gerado com outro modelo (`ModeloIncompativelError`).
 - **Janela fixa no índice (R04.9).** O construtor aceita `estrategia="janela_fixa"` para a ablação: o FTS e o embedding usam a janela inteira, e os deslocamentos do chunk guardam só a parte dentro do ato de maior sobreposição.
 - **Índice mini gerado no teste.** A suíte de consultas conhecidas roda sobre um índice construído no próprio teste a partir de um warehouse sintético, com o `EmbedderHash`. O arquivo `tests/fixtures/mini_index.sqlite` com o modelo real fica para a spec 07 (`eval-mini`).
@@ -99,13 +101,13 @@ Unitários: normalização, RRF (casos de empate), geração de snippet, montage
 
 - [?] `normalizar_para_busca` com stopwords e testes de simetria
 - [?] Esquema do índice e `construir_indice` com relatório de tamanho
-- [~] `Embedder` ONNX com prefixos, pooling e quantização (código e teste de integração prontos; falta baixar o modelo e rodar o teste)
+- [?] `Embedder` ONNX com prefixos, pooling e quantização
 - [?] BM25 via FTS5 com sanitização
-- [~] Vetorial via sqlite-vec com filtros (e medição das duas estratégias) (as duas estratégias prontas e concordando nos testes; falta medir latência com o modelo real e índice de tamanho real)
+- [?] Vetorial via sqlite-vec com filtros (e medição das duas estratégias)
 - [?] RRF, deduplicação por ato e determinismo
 - [?] Snippet em Python
 - [~] Rerank ONNX opcional (código pronto e testado com reranker falso; falta escolher e baixar o cross-encoder, ADR 0004)
 - [?] Hidratação e latência por estágio
 - [?] CLI `diarios search` (e `pipeline index`)
 - [~] Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas (suíte pronta sobre índice gerado no teste; o arquivo com o modelo real fica para a spec 07)
-- [ ] ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial)
+- [~] ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial) (0003 e 0009 escritos; faltam 0001 e 0004)

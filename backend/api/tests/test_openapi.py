@@ -2,10 +2,7 @@
 
 import json
 
-from fastapi.testclient import TestClient
-
 from diarios_api import openapi
-from diarios_api.main import criar_app
 
 OPERATION_IDS = {
     ("get", "/search"): "buscar",
@@ -38,9 +35,3 @@ def test_r00_4_arquivo_versionado_esta_atualizado() -> None:
 def test_r00_3_esquemas_vem_do_contrato() -> None:
     nomes = set(json.loads(openapi.gerar())["components"]["schemas"])
     assert {"RespostaBusca", "AtoDetalhe", "ErroAPI", "CamposLicitacao", "CamposContrato"} <= nomes
-
-
-def test_esqueleto_responde_erro_api_enquanto_indice_nao_existe() -> None:
-    resposta = TestClient(criar_app()).get("/health")
-    assert resposta.status_code == 503
-    assert resposta.json() == {"codigo": "indice_indisponivel", "mensagem": "Índice indisponível."}

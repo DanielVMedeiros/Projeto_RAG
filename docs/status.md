@@ -4,7 +4,7 @@ Gerado por `scripts/status_specs.py` a partir das tarefas de `docs/specs/`. Não
 
 Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcial · 👀 `[?]` aguardando aprovação · ✅ `[x]` pronta
 
-**Geral:** `████████░░░░░░░░░░░░` 50/124 tarefas feitas, 37 aprovadas.
+**Geral:** `██████████░░░░░░░░░░` 61/124 tarefas feitas, 37 aprovadas.
 
 ## Specs, na ordem de construção
 
@@ -13,8 +13,8 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 | [00](specs/00-repo-contrato.md) | Repositório, contrato e dados compartilhados | ✅ pronta | `██████████` | 10/10 feitas |
 | [05](specs/05-ingestao.md) | Ingestão e extração de texto | 🟨 parcial | `██████░░░░` | 11/17 feitas, 1 parcial |
 | [04](specs/04-segmentacao-chunking.md) | Segmentação em atos e chunking | 🟨 parcial | `███████░░░` | 6/9 feitas, 6 aguardando aprovação, 2 parciais |
-| [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | 🟨 parcial | `██████░░░░` | 7/12 feitas, 7 aguardando aprovação, 4 parciais |
-| [02](specs/02-api.md) | API | 🟨 parcial | `█░░░░░░░░░` | 1/11 feitas, 2 parciais |
+| [03](specs/03-nucleo-busca.md) | Núcleo de busca e índice | 🟨 parcial | `████████░░` | 9/12 feitas, 9 aguardando aprovação, 3 parciais |
+| [02](specs/02-api.md) | API | 🟨 parcial | `█████████░` | 10/11 feitas, 9 aguardando aprovação, 1 parcial |
 | [01](specs/01-front.md) | Front | 🟨 parcial | `███████░░░` | 15/22 feitas, 6 parciais |
 | [07](specs/07-avaliacao.md) | Avaliação | ⬜ não iniciada | `░░░░░░░░░░` | 0/11 feitas |
 | [06](specs/06-extracao-estruturada.md) | Extração estruturada | 🟨 parcial | `░░░░░░░░░░` | 0/10 feitas, 1 parcial |
@@ -30,7 +30,7 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 
 ## Em aberto agora
 
-### 👀 Aguardando aprovação (13)
+### 👀 Aguardando aprovação (24)
 
 - **04** Normalização de linha e remoção de cabeçalhos e rodapés repetidos
 - **04** Carregador de `padroes.yml` e testes em tabela
@@ -40,23 +40,32 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 - **04** Estratégia `janela_fixa` e mapeamento para ato
 - **03** `normalizar_para_busca` com stopwords e testes de simetria
 - **03** Esquema do índice e `construir_indice` com relatório de tamanho
+- **03** `Embedder` ONNX com prefixos, pooling e quantização
 - **03** BM25 via FTS5 com sanitização
+- **03** Vetorial via sqlite-vec com filtros (e medição das duas estratégias)
 - **03** RRF, deduplicação por ato e determinismo
 - **03** Snippet em Python
 - **03** Hidratação e latência por estágio
 - **03** CLI `diarios search` (e `pipeline index`)
+- **02** App, lifespan e configuração por ambiente
+- **02** Modelos de erro e handlers de exceção
+- **02** `GET /search` com validação e tradução para `ConsultaBusca`
+- **02** `GET /atos/{id}`, `/municipios`, `/alertas/temas`, `/eval/summary` (`/alertas/temas` vazio até a spec 08)
+- **02** `/health` com estado de inicialização
+- **02** CORS, rate limit e cabeçalhos de cache
+- **02** Logs JSON com latência por estágio e IP em hash
+- **02** Cache LRU de embeddings de consulta
+- **02** Testes de contrato e de borda
 
-### 🟨 Parcial (17)
+### 🟨 Parcial (15)
 
 - **05** Detecção de escaneado e OCR (pronto e com teste de integração; o OCR real ainda não rodou em nenhuma máquina com Tesseract)
 - **04** Anotar a amostra e escrever `make eval-segmentacao` (`make eval-segmentacao` e o exportador de rascunhos prontos e testados; falta anotar à mão as 30 edições)
 - **04** Fixtures de regressão (os casos reais que causaram erro, como citação repetida em Corumbá e frase "Decreto nº..." em Jaru, têm teste com as linhas reais; faltam os arquivos de edição em `tests/fixtures/edicoes/`, que vêm da anotação)
-- **03** `Embedder` ONNX com prefixos, pooling e quantização (código e teste de integração prontos; falta baixar o modelo e rodar o teste)
-- **03** Vetorial via sqlite-vec com filtros (e medição das duas estratégias) (as duas estratégias prontas e concordando nos testes; falta medir latência com o modelo real e índice de tamanho real)
 - **03** Rerank ONNX opcional (código pronto e testado com reranker falso; falta escolher e baixar o cross-encoder, ADR 0004)
 - **03** Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas (suíte pronta sobre índice gerado no teste; o arquivo com o modelo real fica para a spec 07)
-- **02** App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
-- **02** Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
+- **03** ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial) (0003 e 0009 escritos; faltam 0001 e 0004)
+- **02** Script de benchmark e registro de p95 e RSS (script pronto e medido localmente com o índice de teste; falta medir no host-alvo com o índice completo)
 - **01** Barra de busca, filtros e debounce com cancelamento (pronto; o cancelamento vem do `signal` do TanStack Query passado ao `openapi-fetch`, mas falta o teste que o prove)
 - **01** Hook `useBackendWake` e o estado "servidor acordando" (pronto e testado o `GET /health` ao carregar; falta teste do aviso aos 3 s e do erro aos 90 s)
 - **01** Acessibilidade e testes com axe (rótulos, link para pular ao conteúdo, foco nos resultados após buscar e marcadores com texto prontos; falta o axe)
@@ -123,37 +132,37 @@ Legenda: ⬜ `[ ]` não iniciada · 🔄 `[>]` em andamento · 🟨 `[~]` parcia
 </details>
 
 <details>
-<summary>🟨 <b>03. Núcleo de busca e índice</b>: 7/12 feitas, 7 aguardando aprovação, 4 parciais</summary>
+<summary>🟨 <b>03. Núcleo de busca e índice</b>: 9/12 feitas, 9 aguardando aprovação, 3 parciais</summary>
 
 - 👀 `normalizar_para_busca` com stopwords e testes de simetria
 - 👀 Esquema do índice e `construir_indice` com relatório de tamanho
-- 🟨 `Embedder` ONNX com prefixos, pooling e quantização (código e teste de integração prontos; falta baixar o modelo e rodar o teste)
+- 👀 `Embedder` ONNX com prefixos, pooling e quantização
 - 👀 BM25 via FTS5 com sanitização
-- 🟨 Vetorial via sqlite-vec com filtros (e medição das duas estratégias) (as duas estratégias prontas e concordando nos testes; falta medir latência com o modelo real e índice de tamanho real)
+- 👀 Vetorial via sqlite-vec com filtros (e medição das duas estratégias)
 - 👀 RRF, deduplicação por ato e determinismo
 - 👀 Snippet em Python
 - 🟨 Rerank ONNX opcional (código pronto e testado com reranker falso; falta escolher e baixar o cross-encoder, ADR 0004)
 - 👀 Hidratação e latência por estágio
 - 👀 CLI `diarios search` (e `pipeline index`)
 - 🟨 Índice mini em `tests/fixtures/mini_index.sqlite` e suíte de consultas (suíte pronta sobre índice gerado no teste; o arquivo com o modelo real fica para a spec 07)
-- ⬜ ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial)
+- 🟨 ADR 0001 (SQLite), 0003 (embedding), 0004 (rerank), 0009 (filtro vetorial) (0003 e 0009 escritos; faltam 0001 e 0004)
 
 </details>
 
 <details>
-<summary>🟨 <b>02. API</b>: 1/11 feitas, 2 parciais</summary>
+<summary>🟨 <b>02. API</b>: 10/11 feitas, 9 aguardando aprovação, 1 parcial</summary>
 
-- 🟨 App, lifespan e configuração por ambiente (spec 00: app e rotas declaradas; faltam lifespan e `config.py`)
-- 🟨 Modelos de erro e handlers de exceção (spec 00: `ErroAPI` e handler de índice indisponível; faltam 422, 404, 429 e 500)
-- ⬜ `GET /search` com validação e tradução para `ConsultaBusca`
-- ⬜ `GET /atos/{id}`, `/municipios`, `/alertas/temas`, `/eval/summary`
-- ⬜ `/health` com estado de inicialização
-- ⬜ CORS, rate limit e cabeçalhos de cache
-- ⬜ Logs JSON com latência por estágio e IP em hash
-- ⬜ Cache LRU de embeddings de consulta
+- 👀 App, lifespan e configuração por ambiente
+- 👀 Modelos de erro e handlers de exceção
+- 👀 `GET /search` com validação e tradução para `ConsultaBusca`
+- 👀 `GET /atos/{id}`, `/municipios`, `/alertas/temas`, `/eval/summary` (`/alertas/temas` vazio até a spec 08)
+- 👀 `/health` com estado de inicialização
+- 👀 CORS, rate limit e cabeçalhos de cache
+- 👀 Logs JSON com latência por estágio e IP em hash
+- 👀 Cache LRU de embeddings de consulta
 - ✅ Exportar OpenAPI determinístico (spec 00, R00.4)
-- ⬜ Script de benchmark e registro de p95 e RSS
-- ⬜ Testes de contrato e de borda
+- 🟨 Script de benchmark e registro de p95 e RSS (script pronto e medido localmente com o índice de teste; falta medir no host-alvo com o índice completo)
+- 👀 Testes de contrato e de borda
 
 </details>
 

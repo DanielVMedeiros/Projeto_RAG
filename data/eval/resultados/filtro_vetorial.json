@@ -1,0 +1,65 @@
+{
+  "chunks": 80000,
+  "tamanho_mb": 138.4,
+  "consultas": 30,
+  "n_candidatos": 50,
+  "fator_sobrebusca": 5,
+  "linhas": [
+    {
+      "cenario": "sem filtro",
+      "estrategia": "metadados",
+      "p50_ms": 121.7,
+      "p95_ms": 136.71,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "sem filtro",
+      "estrategia": "sobrebusca",
+      "p50_ms": 131.72,
+      "p95_ms": 147.7,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "município grande (40%)",
+      "estrategia": "metadados",
+      "p50_ms": 111.96,
+      "p95_ms": 118.47,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "município grande (40%)",
+      "estrategia": "sobrebusca",
+      "p50_ms": 134.84,
+      "p95_ms": 146.23,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "município raro (2%)",
+      "estrategia": "metadados",
+      "p50_ms": 98.21,
+      "p95_ms": 128.89,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "município raro (2%)",
+      "estrategia": "sobrebusca",
+      "p50_ms": 134.74,
+      "p95_ms": 159.92,
+      "cobertura": 0.109
+    },
+    {
+      "cenario": "raro + contrato + 1 mês (~0,07%)",
+      "estrategia": "metadados",
+      "p50_ms": 101.47,
+      "p95_ms": 114.28,
+      "cobertura": 1.0
+    },
+    {
+      "cenario": "raro + contrato + 1 mês (~0,07%)",
+      "estrategia": "sobrebusca",
+      "p50_ms": 130.52,
+      "p95_ms": 143.78,
+      "cobertura": 0.006
+    }
+  ]
+}

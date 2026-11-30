@@ -5,7 +5,6 @@ normalização -> BM25 (FTS5) e vetorial (sqlite-vec) -> RRF -> um resultado por
 `bm25` e `vetorial` rodam sozinhos para a ablação (R03.13).
 """
 
-import json
 import sqlite3
 import time
 from collections.abc import Iterator, Sequence
@@ -16,9 +15,9 @@ from pathlib import Path
 from typing import Literal
 
 import sqlite_vec
-from pydantic import TypeAdapter, ValidationError
 
 from diarios_core.busca import esquema
+from diarios_core.busca.catalogo import campos_de_json
 from diarios_core.busca.contexto import municipio_rotulo, texto_com_contexto
 from diarios_core.busca.embedder import Embedder
 from diarios_core.busca.fusao import (
@@ -40,13 +39,11 @@ from diarios_core.contrato import (
     ScoresResultado,
     TipoAto,
 )
-from diarios_core.schemas.atos import CamposExtraidos
 from diarios_core.texto import normalizar_para_busca
 
 __all__ = ["Buscador", "ConsultaBusca", "ConsultaInvalidaError", "ModeloIncompativelError"]
 
 FiltroVetorial = Literal["metadados", "sobrebusca"]
-_CAMPOS = TypeAdapter(CamposExtraidos)
 
 
 class ModeloIncompativelError(RuntimeError):
@@ -239,15 +236,6 @@ class Buscador:
         topo = sorted(topo, key=lambda c: (-notas[c.chunk_id], c.chunk_id))
         return topo + resto, notas
 
-    @staticmethod
-    def _campos(bruto: str | None) -> CamposExtraidos | None:
-        if not bruto:
-            return None
-        try:
-            return _CAMPOS.validate_python(json.loads(bruto))
-        except (ValueError, ValidationError):
-            return None
-
     def _hidratar(
         self, consulta: str, c: Candidato, linha: sqlite3.Row, nota_rerank: float | None
     ) -> ResultadoItem:
@@ -265,7 +253,7 @@ class Buscador:
             pagina_inicio=pagina,
             url_pdf=f"{url_base}#page={pagina}",  # R03.12
             snippet=gerar_snippet(self._texto_chunk(linha), consulta),
-            campos=self._campos(linha["campos_json"]),
+            campos=campos_de_json(linha["campos_json"]),
             scores=ScoresResultado(
                 posicao_bm25=c.posicao_bm25,
                 posicao_vetorial=c.posicao_vetorial,

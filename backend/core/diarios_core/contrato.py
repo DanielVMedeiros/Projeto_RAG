@@ -180,5 +180,11 @@ class ResumoAvaliacao(Base):
 
 
 class ErroAPI(Base):
-    codigo: Literal["consulta_invalida", "limite_de_taxa", "indice_indisponivel", "nao_encontrado"]
+    codigo: Literal[
+        "consulta_invalida",
+        "limite_de_taxa",
+        "indice_indisponivel",
+        "nao_encontrado",
+        "erro_interno",
+    ]
     mensagem: str

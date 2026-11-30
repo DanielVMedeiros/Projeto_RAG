@@ -207,18 +207,18 @@ consulta -> normalizar (Snowball pt) -> ┬-> BM25 (FTS5)        ─┐
 - **Filtros no vetorial decididos por medição**: sobre-buscar e filtrar depois, ou usar metadados do `vec0` (ADR 0009).
 - Cada estágio é isolável, para a ablação.
 
-## 9. API (spec 02) **[esqueleto implementado; lógica na spec 02]**
+## 9. API (spec 02) **[implementada; benchmark no host-alvo pendente]**
 
 Rotas: `GET /search`, `/atos/{id}`, `/municipios`, `/alertas/temas`, `/eval/summary` e `/health`.
 
 - **Estado zero:** a API não grava nada em disco nem guarda sessão. Escala a zero e reinicia sem perder nada, o que é obrigatório num host gratuito de disco efêmero.
 - **Um worker `uvicorn`**: os modelos ocupam memória, então a concorrência vem de `async` e de threadpool para a CPU.
-- **Buscador singleton** criado no lifespan e injetado por dependência; é thread-safe porque o índice é somente leitura.
+- **Modelos carregados uma vez** no lifespan, numa thread, e compartilhados; cada thread do threadpool abre a própria conexão somente leitura com o índice, porque o `sqlite3` não compartilha conexão entre threads.
 - **`/health` responde 503** enquanto o índice e os modelos carregam. O front usa isso para acordar o servidor (cold start).
 - Validação rígida (`q` de 2 a 300 caracteres, `limite` de 1 a 20, no máximo 20 municípios), rate limit por IP (30/min), CORS restrito, `Cache-Control` por rota e IP registrado só como hash com sal diário.
 - Orçamentos: RSS até 450 MB e p95 de `/search` até 800 ms, sem rerank (metas).
 
-**O que existe hoje:** as seis rotas estão declaradas com parâmetros, modelos de resposta e descrições em português, o que basta para gerar o OpenAPI. Todas respondem 503 `indice_indisponivel` até a spec 02. O servidor de desenvolvimento é o `uvicorn` (`make api`), que já é dependência da API porque também será o servidor da imagem (spec 09).
+**O que existe hoje:** as seis rotas respondem sobre o índice local (`make api`), com cache de embeddings, rate limit, CORS, `Cache-Control`, log JSON e erros no formato `ErroAPI`. `/alertas/temas` devolve lista vazia até a spec 08 criar `config/alertas.yml`, e `/eval/summary` responde 404 até a spec 07 publicar o resumo. Com o índice de teste (40 atos) e o e5-small, o processo ocupa 255 MB e `/search` tem p95 de 40 ms (`docs/medidas.md`).
 
 ## 10. Front (spec 01) **[esqueleto implementado; telas na spec 01]**
 

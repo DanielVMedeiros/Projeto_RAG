@@ -278,7 +278,7 @@ export interface components {
              * Codigo
              * @enum {string}
              */
-            codigo: "consulta_invalida" | "limite_de_taxa" | "indice_indisponivel" | "nao_encontrado";
+            codigo: "consulta_invalida" | "limite_de_taxa" | "indice_indisponivel" | "nao_encontrado" | "erro_interno";
             /** Mensagem */
             mensagem: string;
         };
@@ -556,8 +556,8 @@ export interface operations {
                     "application/json": components["schemas"]["ResumoAvaliacao"];
                 };
             };
-            /** @description Índice indisponível ou carregando. */
-            503: {
+            /** @description Recurso não encontrado. */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -585,13 +585,13 @@ export interface operations {
                     "application/json": components["schemas"]["Saude"];
                 };
             };
-            /** @description Índice indisponível ou carregando. */
+            /** @description Carregando (`status="iniciando"`). Antes de ler o índice, ou se a carga falhar, o corpo é um `ErroAPI` com `indice_indisponivel`. */
             503: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ErroAPI"];
+                    "application/json": components["schemas"]["Saude"];
                 };
             };
         };

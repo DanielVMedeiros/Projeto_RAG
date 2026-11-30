@@ -11,7 +11,7 @@ Diários oficiais são públicos, mas trazem CPF de servidores nomeados, de forn
 
 ## Decisão
 
-O texto de cada página é mascarado (`diarios_pipeline.ingestao.mascaramento.mascarar_cpf`) logo depois da extração e antes de qualquer gravação. Todo CPF com dígitos verificadores corretos vira `[CPF]`, formatado ou não, inclusive com o ruído típico de OCR: espaço em volta dos separadores, vírgula no lugar de ponto e travessão no lugar de hífen. CNPJ não é mascarado, porque identifica pessoa jurídica e é necessário para a extração de contratados (spec 06). Os logs registram só quantos CPFs foram mascarados, nunca o valor.
+O texto de cada página é mascarado (`diarios_core.texto.mascaramento.mascarar_cpf`, no core desde a spec 02 porque a API também mascara a consulta antes de registrá-la no log) logo depois da extração e antes de qualquer gravação. Todo CPF com dígitos verificadores corretos vira `[CPF]`, formatado ou não, inclusive com o ruído típico de OCR: espaço em volta dos separadores, vírgula no lugar de ponto e travessão no lugar de hífen. CNPJ não é mascarado, porque identifica pessoa jurídica e é necessário para a extração de contratados (spec 06). Os logs registram só quantos CPFs foram mascarados, nunca o valor.
 
 ## Alternativas
 
